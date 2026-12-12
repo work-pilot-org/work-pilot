@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { itRepository } from "@/repositories/itRepository";
 import { AssetResponse } from "@/types/it";
 import {
@@ -24,7 +24,7 @@ export default function AssetsPage() {
   const [error, setError] = useState<string | null>(null);
   const [searchKeyword, setSearchKeyword] = useState("");
 
-  const fetchAssets = async () => {
+  const fetchAssets = useCallback(async () => {
     try {
       setIsLoading(true);
       setError(null);
@@ -35,7 +35,7 @@ export default function AssetsPage() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [searchKeyword]);
 
   useEffect(() => {
     const delayDebounceFn = setTimeout(() => {
@@ -43,7 +43,7 @@ export default function AssetsPage() {
     }, 300);
 
     return () => clearTimeout(delayDebounceFn);
-  }, [searchKeyword]);
+  }, [fetchAssets]);
 
   if (isLoading && assets.length === 0) return <LoadingState message="Loading assets..." className="py-12" />;
   if (error && assets.length === 0) return <ErrorState message={error} onRetry={fetchAssets} />;

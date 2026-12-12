@@ -1,132 +1,86 @@
 "use client";
 
-import { useAuthStore } from "@/store/authStore";
-import Link from "next/link";
-import { LayoutDashboard, Shield, Users, Zap, ArrowRight } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowRight, CalendarDays, Check, Headphones, Users } from "lucide-react";
+import { BrandMark } from "@/components/BrandMark";
+import { useAuthStore } from "@/store/authStore";
 import { getBaseDomainUrl } from "@/lib/auth";
+
+const examples = [
+  { icon: CalendarDays, title: "Annual leave", detail: "Time off", status: "Approved" },
+  { icon: Headphones, title: "Laptop setup", detail: "IT support", status: "In progress" },
+  { icon: Users, title: "New hire checklist", detail: "Onboarding", status: "Completed" },
+];
 
 export default function Home() {
   const { isAuthenticated, isInitialized } = useAuthStore();
   const router = useRouter();
-
   useEffect(() => {
-    if (isInitialized && isAuthenticated) {
-      router.replace("/dashboard");
-    }
+    if (isInitialized && isAuthenticated) router.replace("/dashboard");
   }, [isInitialized, isAuthenticated, router]);
 
   if (!isInitialized || isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <div className="animate-pulse bg-surface rounded-2xl shadow-sm border border-border p-10 w-full max-w-4xl h-[400px]">
-          <div className="flex flex-col items-center justify-center h-full gap-4">
-            <div className="w-16 h-16 bg-surface-hover rounded-xl"></div>
-            <div className="w-48 h-6 bg-surface-hover rounded-full"></div>
-            <div className="w-32 h-4 bg-surface-hover rounded-full mt-4"></div>
-          </div>
-        </div>
-      </div>
-    );
+    return <div role="status" className="m-auto py-20 text-muted-foreground">Loading workspace…</div>;
   }
 
   return (
-    <div className="min-h-screen bg-background font-sans flex flex-col">
-      {/* Header */}
-      <header className="border-b border-border/40 bg-surface/80 backdrop-blur-md sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <LayoutDashboard className="w-4 h-4 text-primary-foreground" />
-            </div>
-            <span className="font-bold text-[18px] text-foreground tracking-tight">WorkPilot AI</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <a href={getBaseDomainUrl("/login")} className="text-[14px] font-medium text-muted-foreground hover:text-foreground transition-colors">
-              Log in
-            </a>
-            <a href={getBaseDomainUrl("/register")} className="bg-primary hover:bg-primary/90 text-primary-foreground text-[14px] font-medium px-4 py-2 rounded-lg transition-colors shadow-sm">
-              Get Started
-            </a>
-          </div>
-        </div>
+    <div className="flex min-h-dvh flex-col bg-[#fcfdfb]">
+      <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-6 sm:px-10">
+        <div className="flex items-center gap-2 text-xl font-bold tracking-tight"><BrandMark />WorkPilot</div>
+        <a href={getBaseDomainUrl("/login")} className="flex items-center gap-2 rounded-lg border border-border bg-white px-4 py-2 text-sm font-semibold hover:bg-muted">
+          Sign in <ArrowRight className="size-4" />
+        </a>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1 flex flex-col">
-        <div className="flex-1 flex flex-col">
-          {/* Hero Section */}
-          <section className="py-20 px-6 text-center max-w-4xl mx-auto">
-            <h1 className="text-[44px] md:text-[56px] font-extrabold text-foreground tracking-tight leading-tight mb-6">
-              Next-generation <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-500">AI Workflow Management</span>
-            </h1>
-            <p className="text-[18px] text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-              Empower your enterprise with seamless multi-tenant architecture, robust security, and intelligent automation built for modern teams.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <a href={getBaseDomainUrl("/register")} className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-[15px] py-3 px-8 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
-                Start Free Trial <ArrowRight className="w-4 h-4" />
-              </a>
-              <a href={getBaseDomainUrl("/login")} className="bg-surface hover:bg-surface-hover text-foreground font-medium text-[15px] py-3 px-8 rounded-xl shadow-sm border border-border transition-all flex items-center justify-center">
-                Sign In to Workspace
-              </a>
-            </div>
-          </section>
+      <main className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-5 py-10 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:py-16">
+        <section>
+          <p className="mb-5 text-sm font-semibold text-primary">HR &amp; IT workspace</p>
+          <h1 className="text-[clamp(2.75rem,5.3vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.055em]">
+            Your team’s work,<br /><span className="text-primary">in one place.</span>
+          </h1>
+          <p className="mt-6 max-w-md text-lg leading-8 text-muted-foreground">
+            Request time off, get IT support, and track approvals. Ask WorkPilot AI when you need a quick answer about company policy.
+          </p>
+          <a href={getBaseDomainUrl("/register")} className="mt-8 inline-flex items-center gap-4 rounded-xl bg-primary px-6 py-3.5 font-semibold text-white hover:bg-primary-hover">
+            Create a workspace <ArrowRight className="size-5" />
+          </a>
+        </section>
 
-          {/* Features Section */}
-          <section className="bg-surface border-t border-border/40 py-20 px-6 flex-1">
-            <div className="max-w-6xl mx-auto">
-              <div className="text-center mb-16">
-                <h2 className="text-[28px] font-bold text-foreground tracking-tight">Enterprise-grade Infrastructure</h2>
+        <figure className="relative isolate overflow-hidden rounded-[2rem] bg-[#cdebe3] px-4 pb-8 pt-32 sm:px-12 sm:pb-16 sm:pt-44">
+          <svg aria-hidden="true" className="absolute inset-0 -z-10 size-full" viewBox="0 0 560 540" preserveAspectRatio="xMidYMid slice">
+            <circle cx="423" cy="107" r="58" fill="#fff2c4"/>
+            <path d="M0 212Q80 94 176 168T358 190T560 104V540H0Z" fill="#8ccfc1"/>
+            <path d="M0 136Q78 137 201 231T560 178V540H0Z" fill="#4fa896"/>
+            <path d="M0 403Q86 279 278 323T560 226V540H0Z" fill="#19786e"/>
+            <path d="M0 458Q148 408 325 458T560 396V540H0Z" fill="#09544f"/>
+            <path d="M-14 144C80 136 194 46 187 98S101 119 162 101Q209 89 280 87" stroke="#146960" strokeWidth="2" strokeDasharray="6 7" fill="none"/>
+            <path d="M263 64L371 37 301 119 299 88Z" fill="white"/>
+            <path d="M299 88L371 37 301 119Z" fill="#79baaf"/>
+            <path d="M309 92L371 37 338 121Z" fill="#f7fffd"/>
+          </svg>
+          <div className="rounded-2xl bg-white px-4 py-2 shadow-xl sm:px-6">
+            <figcaption className="flex items-center justify-between gap-2 py-4 font-semibold tracking-tight">
+              My requests <span className="text-xs font-normal text-muted-foreground">Example workspace</span>
+            </figcaption>
+            {examples.map(({ icon: Icon, title, detail, status }, i) => (
+              <div key={title} className="flex items-center gap-3 border-t border-border py-4">
+                <span className="hidden size-10 shrink-0 place-items-center rounded-xl bg-muted text-primary min-[400px]:grid"><Icon className="size-5" /></span>
+                <div className="flex-1 text-sm font-semibold">{title}<p className="text-xs font-normal text-muted-foreground">{detail}</p></div>
+                <span className={`flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium ${i === 1 ? "bg-amber-50 text-amber-900" : "bg-teal-50 text-teal-800"}`}>
+                  {i !== 1 && <Check className="size-3" />}{status}
+                </span>
               </div>
-              <div className="grid md:grid-cols-3 gap-8">
-                <div className="p-6 rounded-2xl bg-background border border-border/40 hover:border-border transition-colors">
-                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4 shadow-sm text-primary">
-                    <Users className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-[18px] font-bold text-foreground mb-2">Multi-tenant Architecture</h3>
-                  <p className="text-[14px] text-muted-foreground leading-relaxed">
-                    True data isolation with separate database schemas for each organization, ensuring complete privacy and compliance.
-                  </p>
-                </div>
-                <div className="p-6 rounded-2xl bg-background border border-border/40 hover:border-border transition-colors">
-                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4 shadow-sm text-primary">
-                    <Shield className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-[18px] font-bold text-foreground mb-2">Advanced Security</h3>
-                  <p className="text-[14px] text-muted-foreground leading-relaxed">
-                    Bank-grade encryption, secure JWT sessions, and rigorous cross-origin protection built into the core.
-                  </p>
-                </div>
-                <div className="p-6 rounded-2xl bg-background border border-border/40 hover:border-border transition-colors">
-                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4 shadow-sm text-primary">
-                    <Zap className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-[18px] font-bold text-foreground mb-2">Lightning Fast</h3>
-                  <p className="text-[14px] text-muted-foreground leading-relaxed">
-                    Powered by Next.js and FastAPI for sub-millisecond response times and an ultra-smooth user experience.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
+            ))}
+          </div>
+        </figure>
       </main>
-
-      {/* Footer */}
-      <footer className="bg-surface border-t border-border/40 py-8 px-6 mt-auto">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="text-[13px] text-muted-foreground">
-            &copy; {new Date().getFullYear()} WorkPilot AI. All rights reserved.
-          </div>
-          <div className="flex gap-6 text-[13px] font-medium text-muted-foreground">
-            <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-foreground transition-colors">Terms</Link>
-            <Link href="/contact" className="hover:text-foreground transition-colors">Contact</Link>
-            <Link href="/help" className="hover:text-foreground transition-colors">Help</Link>
-          </div>
-        </div>
+      <footer className="mx-auto flex w-full max-w-7xl flex-wrap justify-between gap-5 px-5 py-7 text-sm text-muted-foreground sm:px-10">
+        <span>© {new Date().getFullYear()} WorkPilot</span>
+        <nav className="flex gap-5">{["Privacy", "Terms", "Contact", "Help"].map(label => (
+          <Link key={label} href={"/" + label.toLowerCase()} className="hover:text-primary hover:underline">{label}</Link>
+        ))}</nav>
       </footer>
     </div>
   );

@@ -1,13 +1,15 @@
-const fs = require('fs');
-const path = require('path');
+import fs from 'node:fs';
+import path from 'node:path';
 
 const writePage = (dir, content) => {
+    dir = path.resolve(import.meta.dirname, "..", dir);
+    if (fs.existsSync(path.join(dir, "page.tsx"))) return;
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'page.tsx'), content);
 };
 
 // HR Module
-writePage('d:/work-pilot-clone/frontend/app/dashboard/hr/organization', `
+writePage('app/dashboard/hr/organization', `
 "use client";
 import { useState } from "react";
 import { RequireRole } from "@/components/RequireRole";
@@ -33,7 +35,7 @@ export default function OrganizationPage() {
 `);
 
 // IT Module Assets
-writePage('d:/work-pilot-clone/frontend/app/dashboard/it/assets', `
+writePage('app/dashboard/it/assets', `
 "use client";
 import { EmptyState } from "@/components/common/EmptyState";
 import { HeadphonesIcon } from "lucide-react";
@@ -49,7 +51,7 @@ export default function AssetsPage() {
 `);
 
 // Workflows 
-writePage('d:/work-pilot-clone/frontend/app/dashboard/workflows/[id]', `
+writePage('app/dashboard/workflows/[id]', `
 "use client";
 import { useParams } from "next/navigation";
 export default function WorkflowDetails() {
@@ -58,7 +60,7 @@ export default function WorkflowDetails() {
 }
 `);
 
-writePage('d:/work-pilot-clone/frontend/app/dashboard/workflows/[id]/execute', `
+writePage('app/dashboard/workflows/[id]/execute', `
 "use client";
 import { useParams } from "next/navigation";
 import { RequireRole } from "@/components/RequireRole";
@@ -69,7 +71,7 @@ export default function WorkflowExecute() {
 `);
 
 // Dashboard 
-writePage('d:/work-pilot-clone/frontend/app/dashboard', `
+writePage('app/dashboard', `
 "use client";
 import { useAuthStore } from "@/store/authStore";
 import { useEffect, useState } from "react";

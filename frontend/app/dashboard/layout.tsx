@@ -24,7 +24,7 @@ export default function DashboardLayout({
 
   if (!isInitialized) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gray-50">
+      <div className="flex items-center justify-center min-h-dvh bg-gray-50">
         <div className="text-gray-500">Loading workspace...</div>
       </div>
     );
@@ -35,14 +35,15 @@ export default function DashboardLayout({
   }
 
   return (
-    <div className="flex h-screen bg-background overflow-hidden">
+    <div className="flex h-dvh bg-background overflow-hidden">
+      <a href="#workspace" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-background focus:p-3">Skip to content</a>
       <Sidebar />
 
       <div className="flex flex-col flex-1 min-w-0 relative">
         <Header />
 
         {/* Main Content Area */}
-        <main className="flex-1 overflow-y-auto p-4 md:p-6 bg-background">
+        <main id="workspace" tabIndex={-1} className="flex-1 overflow-y-auto p-4 md:p-6 bg-background">
           {children}
         </main>
       </div>

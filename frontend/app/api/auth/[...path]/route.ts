@@ -1,17 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 
-// We must use the internal Docker network URL, not localhost, because this runs on the Next.js server inside a container.
-let AUTH_SERVICE_URL = process.env.INTERNAL_AUTH_SERVICE_URL || process.env.NEXT_PUBLIC_AUTH_SERVICE_URL || "http://auth-service:8000";
-
-// Only perform the Docker override if we haven't explicitly set an internal URL
-if (!process.env.INTERNAL_AUTH_SERVICE_URL) {
-  if (AUTH_SERVICE_URL.includes("localhost:8001")) {
-    AUTH_SERVICE_URL = AUTH_SERVICE_URL.replace("localhost:8001", "auth-service:8000");
-  } else if (AUTH_SERVICE_URL.includes("localhost:8000")) {
-    // Just in case it's set to localhost:8000
-    AUTH_SERVICE_URL = AUTH_SERVICE_URL.replace("localhost:8000", "auth-service:8000");
-  }
-}
+const AUTH_SERVICE_URL = (
+  process.env.INTERNAL_AUTH_SERVICE_URL ||
+  process.env.NEXT_PUBLIC_AUTH_SERVICE_URL ||
+  "http://127.0.0.1:8001"
+).replace(/\/+$/, "");
 
 async function handleRequest(request: NextRequest) {
   try {
@@ -35,6 +28,7 @@ async function handleRequest(request: NextRequest) {
     
     // Some headers like content-encoding might cause issues if passed directly through Next.js
     responseHeaders.delete("content-encoding");
+    responseHeaders.delete("content-length");
 
     return new NextResponse(response.body, {
       status: response.status,
@@ -42,8 +36,8 @@ async function handleRequest(request: NextRequest) {
     });
   } catch (error) {
     console.error("Auth proxy error:", error);
-    return new NextResponse(JSON.stringify({ detail: "Internal Proxy Error" }), { 
-      status: 500,
+    return new NextResponse(JSON.stringify({ detail: "WorkPilot could not reach the sign-in service. Please try again shortly." }), {
+      status: 503,
       headers: { "Content-Type": "application/json" }
     });
   }

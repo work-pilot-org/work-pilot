@@ -54,12 +54,12 @@ export function ITDashboard() {
   const activeAssets = assetAssignments.filter(a => a.status === "ACTIVE").length;
 
   return (
-    <div className="flex flex-col h-full space-y-8 max-w-7xl mx-auto w-full pb-12">
+    <div className="flex flex-col space-y-6 max-w-7xl mx-auto w-full pb-12">
       
       {/* Welcome Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 py-2">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             IT Service Desk
           </h1>
           <p className="text-sm font-medium text-muted-foreground mt-1">
@@ -75,60 +75,60 @@ export function ITDashboard() {
       </div>
       
       {/* Real Metrics Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 min-[540px]:grid-cols-2 xl:grid-cols-4 gap-4">
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Active Tickets</span>
+              <span className="text-xs font-medium text-muted-foreground">Active Tickets</span>
               <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
                 <AlertCircle className="w-4 h-4 text-primary" />
               </div>
             </div>
-            <div className="text-3xl font-bold text-foreground tracking-tight">{activeTickets}</div>
+            <div className="text-3xl font-semibold tabular-nums text-foreground tracking-tight">{activeTickets}</div>
           </CardContent>
         </Card>
         
         <Card className="border-destructive/30 bg-destructive/5 relative overflow-hidden">
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-destructive">High/Urgent Active</span>
+              <span className="text-xs font-medium text-destructive">High/Urgent Active</span>
               <div className="w-8 h-8 rounded-full bg-destructive/10 flex items-center justify-center">
                 <ShieldAlert className="w-4 h-4 text-destructive" />
               </div>
             </div>
-            <div className="text-3xl font-bold text-destructive tracking-tight">{urgentTickets}</div>
+            <div className="text-3xl font-semibold tabular-nums text-destructive tracking-tight">{urgentTickets}</div>
           </CardContent>
         </Card>
         
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Active Asset Assignments</span>
+              <span className="text-xs font-medium text-muted-foreground">Active Asset Assignments</span>
               <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center">
                 <Laptop className="w-4 h-4 text-muted-foreground" />
               </div>
             </div>
-            <div className="text-3xl font-bold text-foreground tracking-tight">{activeAssets}</div>
+            <div className="text-3xl font-semibold tabular-nums text-foreground tracking-tight">{activeAssets}</div>
           </CardContent>
         </Card>
         
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Resolved Tickets</span>
+              <span className="text-xs font-medium text-muted-foreground">Resolved Tickets</span>
               <div className="w-8 h-8 rounded-full bg-success/10 flex items-center justify-center">
                 <CheckCircle2 className="w-4 h-4 text-success" />
               </div>
             </div>
-            <div className="text-3xl font-bold text-foreground tracking-tight">{resolvedTickets}</div>
+            <div className="text-3xl font-semibold tabular-nums text-foreground tracking-tight">{resolvedTickets}</div>
           </CardContent>
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <Card className="flex flex-col overflow-hidden">
           <CardHeader className="border-b border-border/40 pb-4">
-            <CardTitle className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+            <CardTitle className="text-xs font-medium text-muted-foreground">
               Tickets by Status
             </CardTitle>
           </CardHeader>
@@ -143,7 +143,7 @@ export function ITDashboard() {
         
         <Card className="flex flex-col">
           <CardHeader className="border-b border-border/40 pb-4 flex flex-row items-center justify-between">
-            <CardTitle className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+            <CardTitle className="text-xs font-medium text-muted-foreground">
               Recent Asset Assignments
             </CardTitle>
             <Button variant="outline" size="sm" className="h-8 text-[11px] px-3 shadow-none border-transparent hover:bg-surface-hover/80" onClick={() => router.push('/dashboard/it/assets')}>
@@ -187,11 +187,11 @@ export function ITDashboard() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Quick Links Panel */}
         <Card>
           <CardHeader className="border-b border-border/40 pb-4">
-            <CardTitle className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+            <CardTitle className="text-xs font-medium text-muted-foreground">
               Operations Center
             </CardTitle>
           </CardHeader>

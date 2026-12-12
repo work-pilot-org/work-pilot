@@ -4,12 +4,11 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Eye, EyeOff } from "lucide-react";
+
 import { resetPasswordUseCase } from "@/use-cases/auth/resetPassword";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
-import { Label } from "@/components/ui/Label";
+import Link from "next/link";
+import { AuthField, AuthSubmit } from "./AuthFields";
 
 const resetPasswordSchema = z
   .object({
@@ -64,77 +63,35 @@ export default function ResetPasswordForm({ token }: ResetPasswordFormProps) {
       setError(result.error || "An error occurred");
       setIsLoading(false);
     } else {
-      setSuccessMsg("Password reset successfully. Redirecting you to login...");
+      setSuccessMsg(result.data?.message || "Your password has been updated.");
       setTimeout(() => {
         router.replace("/login");
       }, 2500);
     }
   };
 
-  if (!token) {
+  if (!token || successMsg) {
     return (
-      <div className="bg-destructive/10 text-destructive p-4 rounded-xl text-sm font-medium text-center">
-        Reset token is missing or invalid. Please check your password recovery link.
+      <div className="space-y-4 text-sm">
+        <p role="status">{successMsg || "Open the link from your recovery email or request a new one."}</p>
+        <Link className="inline-block font-semibold text-primary hover:underline" href={successMsg ? "/login" : "/forgot-password"}>
+          {successMsg ? "Sign in" : "Request a new link"}
+        </Link>
       </div>
     );
   }
 
   return (
-    <form className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
-      <div className="space-y-2">
-        <Label htmlFor="new_password">New Password</Label>
-        <div className="relative">
-          <Input
-            id="new_password"
-            type={showPassword ? "text" : "password"}
-            placeholder="••••••••"
-            {...register("new_password")}
-            error={!!errors.new_password}
-            className="pr-10 tracking-widest"
-          />
-          <button 
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute inset-y-0 right-0 pr-3 flex items-center text-muted-foreground hover:text-foreground"
-          >
-            {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-          </button>
-        </div>
-        {errors.new_password && (
-          <p className="text-destructive text-xs font-medium mt-1">{errors.new_password.message}</p>
-        )}
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="confirm_password">Confirm Password</Label>
-        <div className="relative">
-          <Input
-            id="confirm_password"
-            type={showConfirmPassword ? "text" : "password"}
-            placeholder="••••••••"
-            {...register("confirm_password")}
-            error={!!errors.confirm_password}
-            className="pr-10 tracking-widest"
-          />
-          <button 
-            type="button"
-            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-            className="absolute inset-y-0 right-0 pr-3 flex items-center text-muted-foreground hover:text-foreground"
-          >
-            {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-          </button>
-        </div>
-        {errors.confirm_password && (
-          <p className="text-destructive text-xs font-medium mt-1">{errors.confirm_password.message}</p>
-        )}
-      </div>
-
-      {error && <div className="text-destructive text-sm font-medium mt-2">{error}</div>}
-      {successMsg && <div className="text-green-600 text-sm font-medium mt-2">{successMsg}</div>}
-
-      <Button type="submit" className="w-full mt-4" isLoading={isLoading}>
-        Reset Password
-      </Button>
+    <form noValidate className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
+      <AuthField id="new_password" label="New password" autoComplete="new-password" placeholder="At least 8 characters"
+        type={showPassword ? "text" : "password"} reveal={showPassword} onReveal={() => setShowPassword(!showPassword)}
+        error={errors.new_password?.message} {...register("new_password")} />
+      <AuthField id="confirm_password" label="Confirm password" autoComplete="new-password" placeholder="Re-enter your password"
+        type={showConfirmPassword ? "text" : "password"} reveal={showConfirmPassword} onReveal={() => setShowConfirmPassword(!showConfirmPassword)}
+        error={errors.confirm_password?.message} {...register("confirm_password")} />
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+      <AuthSubmit loading={isLoading}>{isLoading ? "Updating…" : "Update password"}</AuthSubmit>
+      <Link href="/forgot-password" className="block text-center text-sm font-medium text-primary hover:underline">Request a new link</Link>
     </form>
   );
 }

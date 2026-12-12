@@ -48,7 +48,7 @@ class Settings(BaseSettings):
 
     def __getattr__(self, name: str):
         upper_name = name.upper()
-        if upper_name in self.model_fields:
+        if upper_name in type(self).model_fields:
             return getattr(self, upper_name)
         raise AttributeError(f"'{self.__class__.__name__}' object has no attribute '{name}'")
 

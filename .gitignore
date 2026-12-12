@@ -51,6 +51,9 @@ downloads/
 eggs/
 .eggs/
 lib/
+!frontend/lib/
+ai-service/data/test_full_ingestion/
+ai-service/data/test_retriever/
 lib64/
 parts/
 sdist/

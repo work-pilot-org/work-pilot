@@ -5,12 +5,11 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { forgotPasswordUseCase } from "@/use-cases/auth/forgotPassword";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
-import { Label } from "@/components/ui/Label";
+import Link from "next/link";
+import { AuthField, AuthSubmit } from "./AuthFields";
 
 const forgotPasswordSchema = z.object({
-  email: z.string().min(1, "Email is required").email("Invalid email address"),
+  email: z.string().trim().min(1, "Email is required").email("Invalid email address"),
 });
 
 type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;
@@ -46,27 +45,13 @@ export default function ForgotPasswordForm() {
   };
 
   return (
-    <form className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
-      <div className="space-y-2">
-        <Label htmlFor="email">Work Email</Label>
-        <Input
-          id="email"
-          type="email"
-          placeholder="name@company.com"
-          {...register("email")}
-          error={!!errors.email}
-        />
-        {errors.email && (
-          <p className="text-destructive text-xs font-medium mt-1">{errors.email.message}</p>
-        )}
-      </div>
-
-      {error && <div className="text-destructive text-sm font-medium mt-2">{error}</div>}
-      {successMsg && <div className="text-green-600 text-sm font-medium mt-2">{successMsg}</div>}
-
-      <Button type="submit" className="w-full mt-4" isLoading={isLoading}>
-        Send Reset Link
-      </Button>
+    <form noValidate className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
+      <AuthField id="email" label="Work email" type="email" autoComplete="email"
+        placeholder="you@company.com" error={errors.email?.message} {...register("email")} />
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+      {successMsg && <p role="status" className="rounded-xl bg-teal-50 p-4 text-sm text-primary">{successMsg}</p>}
+      <AuthSubmit loading={isLoading}>{isLoading ? "Sending…" : successMsg ? "Send another link" : "Send reset link"}</AuthSubmit>
+      <Link href="/login" className="block text-center text-sm font-medium text-primary hover:underline">Back to sign in</Link>
     </form>
   );
 }

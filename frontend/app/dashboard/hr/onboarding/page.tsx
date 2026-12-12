@@ -17,18 +17,6 @@ export default function OnboardingPage() {
   const [newTaskName, setNewTaskName] = useState("");
   const [isAddingTask, setIsAddingTask] = useState(false);
 
-  useEffect(() => {
-    fetchEmployees();
-  }, []);
-
-  useEffect(() => {
-    if (selectedEmployee) {
-      fetchTasks(selectedEmployee);
-    } else {
-      setTasks([]);
-    }
-  }, [selectedEmployee]);
-
   const fetchEmployees = async () => {
     try {
       setIsLoading(true);
@@ -51,6 +39,18 @@ export default function OnboardingPage() {
       toast.error("Failed to load tasks");
     }
   };
+
+  useEffect(() => {
+    fetchEmployees();
+  }, []);
+
+  useEffect(() => {
+    if (selectedEmployee) {
+      fetchTasks(selectedEmployee);
+    } else {
+      setTasks([]);
+    }
+  }, [selectedEmployee]);
 
   const handleAddTask = async () => {
     if (!newTaskName.trim() || !selectedEmployee) return;

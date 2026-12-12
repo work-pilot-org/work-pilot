@@ -1,19 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { notificationRepository, NotificationResponse } from "@/repositories/notificationRepository";
 import { Bell, Check } from "lucide-react";
 
 export function NotificationCenter() {
   const [notifications, setNotifications] = useState<NotificationResponse[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const panel = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
-    fetchData();
-    const interval = setInterval(fetchData, 30000);
-    return () => clearInterval(interval);
-  }, []);
 
   const fetchData = async () => {
     try {
@@ -28,6 +23,21 @@ export function NotificationCenter() {
     }
   };
 
+  useEffect(() => {
+    fetchData();
+    const interval = setInterval(fetchData, 30000);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    function dismiss(event: PointerEvent) {
+      if (!panel.current?.contains(event.target as Node)) setIsOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [isOpen]);
+
   const markAsRead = async (id: string) => {
     try {
       await notificationRepository.markAsRead(id);
@@ -38,8 +48,9 @@ export function NotificationCenter() {
   };
 
   return (
-    <div className="relative">
+    <div ref={panel} className="relative" onKeyDown={e => { if (e.key === "Escape") setIsOpen(false); }}>
       <button 
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         className="relative p-2 text-muted-foreground hover:text-foreground rounded-full hover:bg-surface-hover transition-colors"
       >
@@ -51,7 +62,7 @@ export function NotificationCenter() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 bg-surface border border-border-strong rounded-xl shadow-lg z-50 overflow-hidden">
+        <div className="fixed inset-x-3 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-surface border border-border-strong rounded-xl shadow-lg z-50 overflow-hidden">
           <div className="p-4 border-b border-border/40 flex justify-between items-center bg-surface-hover/30">
             <h3 className="text-sm font-semibold text-foreground">Notifications</h3>
             <span className="text-xs font-medium text-muted-foreground">{unreadCount} unread</span>
