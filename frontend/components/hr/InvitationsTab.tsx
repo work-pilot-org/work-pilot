@@ -39,7 +39,6 @@ export function InvitationsTab({ refreshTrigger = 0 }: { refreshTrigger?: number
   };
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchInvitations();
   }, [refreshTrigger]);
 

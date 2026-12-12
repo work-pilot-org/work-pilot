@@ -23,7 +23,7 @@ export default function MFAPage() {
   const [isMfaEnabledLocal, setIsMfaEnabledLocal] = useState(user?.isMfaEnabled || false);
 
   useEffect(() => {
-    if (user && isMfaEnabledLocal !== user.isMfaEnabled) {
+    if (user) {
       setIsMfaEnabledLocal(user.isMfaEnabled || false);
     }
   }, [user]);

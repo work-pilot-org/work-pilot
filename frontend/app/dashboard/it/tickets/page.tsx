@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { itRepository } from "@/repositories/itRepository";
 import { TicketResponse } from "@/types/it";
 import {
@@ -38,7 +38,7 @@ export default function TicketsPage() {
     priority: "MEDIUM"
   });
 
-  const fetchTickets = async () => {
+  const fetchTickets = useCallback(async () => {
     try {
       setIsLoading(true);
       setError(null);
@@ -49,7 +49,7 @@ export default function TicketsPage() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [searchKeyword]);
 
   useEffect(() => {
     const delayDebounceFn = setTimeout(() => {
@@ -57,7 +57,7 @@ export default function TicketsPage() {
     }, 300);
 
     return () => clearTimeout(delayDebounceFn);
-  }, [searchKeyword]);
+  }, [fetchTickets]);
 
   if (isLoading && tickets.length === 0) return <LoadingState message="Loading IT workspace..." className="py-12" />;
   if (error && tickets.length === 0) return <ErrorState message={error} onRetry={fetchTickets} />;

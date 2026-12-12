@@ -1,8 +1,8 @@
-import { 
-  RegisterRequest, 
-  RegisterResponse, 
-  ForgotPasswordRequest, 
-  ForgotPasswordResponse, 
+import {
+  RegisterRequest,
+  RegisterResponse,
+  ForgotPasswordRequest,
+  ForgotPasswordResponse,
   ResetPasswordRequest,
   ResetPasswordResponse,
   PreAuthResponse,
@@ -10,111 +10,81 @@ import {
   MFALoginRequest,
   MFAEnableRequest,
   MFADisableRequest,
+  LoginCredentials,
+  LoginResponse,
   ApiError
 } from "@/types/auth";
 import { api } from "@/lib/axios";
-import axios from "axios";
+
 
 // In a microservices architecture, we proxy requests through Next.js
 // so that HttpOnly cookies are correctly scoped to the tenant's subdomain.
 const AUTH_SERVICE_URL = "/api";
 
+type SessionResponse = {
+  user_id: string;
+  email: string;
+  company_name: string;
+  schema_name: string;
+  domain: string;
+  is_mfa_enabled: boolean;
+  roles: string[];
+  access_token: string;
+  sso_token?: string;
+};
+
+function session(result: SessionResponse): LoginResponse {
+  return {
+    user: {
+      id: result.user_id,
+      email: result.email,
+      name: result.company_name,
+      schemaName: result.schema_name,
+      domain: result.domain,
+      isMfaEnabled: result.is_mfa_enabled,
+      roles: result.roles || [],
+    },
+    token: result.access_token,
+    ssoToken: result.sso_token,
+  };
+}
+
+async function postAuth<T>(path: string, data: unknown, fallback: string, emptyResponse?: T): Promise<T> {
+  const response = await fetch(`${AUTH_SERVICE_URL}/auth/${path}`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  const result = await response.json().catch(() => undefined);
+  if (!response.ok) {
+    if (response.status >= 500) throw new Error("The sign-in service is unavailable. Please try again shortly.");
+    const detail: ApiError["detail"] | undefined = result?.detail;
+    const message = Array.isArray(detail)
+      ? detail.map(item => item.msg?.replace(/^Value error, /, "")).filter(Boolean).join(" ")
+      : detail;
+    throw new Error(typeof message === "string" && message ? message : fallback);
+  }
+  if (result === null || response.status === 204) {
+    if (emptyResponse !== undefined) return emptyResponse;
+    throw new Error(fallback);
+  }
+  if (result === undefined) throw new Error(fallback);
+  return result;
+}
+
 export const authRepository = {
-  async register(data: RegisterRequest): Promise<RegisterResponse> {
-    const response = await fetch(`${AUTH_SERVICE_URL}/auth/register`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      // The API returns validation errors in 'detail'
-      throw new Error(
-        typeof result.detail === "string"
-          ? result.detail
-          : "Failed to register. Please check your inputs."
-      );
-    }
-
-    return result as RegisterResponse;
+  register(data: RegisterRequest) {
+    return postAuth<RegisterResponse>("register", data, "Could not create the workspace. Check your details.");
   },
 
-  async login(data: import("@/types/auth").LoginCredentials): Promise<import("@/types/auth").LoginResponse | PreAuthResponse> {
-    const response = await fetch(`${AUTH_SERVICE_URL}/auth/login`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "include",
-      body: JSON.stringify(data),
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        typeof result.detail === "string"
-          ? result.detail
-          : "Failed to login. Please check your credentials."
-      );
-    }
-
-    if (result.mfa_required) {
-      return result as PreAuthResponse;
-    }
-
-    return {
-      user: {
-        id: result.user_id,
-        email: result.email,
-        name: result.company_name,
-        schemaName: result.schema_name,
-        domain: result.domain,
-        isMfaEnabled: result.is_mfa_enabled,
-        roles: result.roles || [],
-      },
-      token: result.access_token,
-      ssoToken: result.sso_token
-    };
+  async login(data: LoginCredentials): Promise<LoginResponse | PreAuthResponse> {
+    const result = await postAuth<SessionResponse | PreAuthResponse>("login", data, "Check your email and password.");
+    return "mfa_required" in result ? result : session(result);
   },
 
-  async loginMfa(data: MFALoginRequest): Promise<import("@/types/auth").LoginResponse> {
-    const response = await fetch(`${AUTH_SERVICE_URL}/auth/login/mfa`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "include",
-      body: JSON.stringify(data),
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        typeof result.detail === "string"
-          ? result.detail
-          : "Invalid MFA code."
-      );
-    }
-
-    return {
-      user: {
-        id: result.user_id,
-        email: result.email,
-        name: result.company_name,
-        schemaName: result.schema_name,
-        domain: result.domain,
-        isMfaEnabled: result.is_mfa_enabled,
-        roles: result.roles || [],
-      },
-      token: result.access_token,
-      ssoToken: result.sso_token
-    };
+  async loginMfa(data: MFALoginRequest): Promise<LoginResponse> {
+    return session(await postAuth<SessionResponse>("login/mfa", data, "Invalid verification code."));
   },
 
   async exchangeSsoToken(ssoToken: string): Promise<void> {
@@ -128,36 +98,12 @@ export const authRepository = {
     });
 
     if (!response.ok) {
-      const text = await response.text();
-      console.error("SSO exchange failed with status", response.status, "body:", text);
       throw new Error("SSO exchange failed");
     }
   },
 
-  async refreshToken(): Promise<import("@/types/auth").LoginResponse> {
-    const response = await fetch(`${AUTH_SERVICE_URL}/auth/refresh`, {
-      method: "POST",
-      credentials: "include",
-    });
-
-    if (!response.ok) {
-      throw new Error("Failed to refresh token");
-    }
-    
-    const result = await response.json();
-    return {
-      user: {
-        id: result.user_id,
-        email: result.email,
-        name: result.company_name,
-        schemaName: result.schema_name,
-        domain: result.domain,
-        isMfaEnabled: result.is_mfa_enabled,
-        roles: result.roles || [],
-      },
-      token: result.access_token,
-      ssoToken: result.sso_token
-    };
+  async refreshToken(): Promise<LoginResponse> {
+    return session(await postAuth<SessionResponse>("refresh", undefined, "Failed to refresh token"));
   },
 
   async logout(): Promise<void> {
@@ -167,31 +113,17 @@ export const authRepository = {
     });
   },
 
-    
+
   async forgotPassword(data: ForgotPasswordRequest): Promise<ForgotPasswordResponse> {
-    try {
-      const response = await api.post<ForgotPasswordResponse>("/auth/forgot-password", data);
-      return response.data;
-    } catch (err: unknown) {
-      if (axios.isAxiosError(err) && err.response?.data) {
-        const detail = (err.response.data as ApiError).detail;
-        throw new Error(typeof detail === "string" ? detail : "Failed to process forgot password request.");
-      }
-      throw new Error(err instanceof Error ? err.message : "An unexpected error occurred.");
-    }
+    return postAuth<ForgotPasswordResponse>("forgot-password", data, "Could not request a reset link.", {
+      message: "If an account exists for this email, you will receive a reset link shortly.",
+    });
   },
 
   async resetPassword(data: ResetPasswordRequest): Promise<ResetPasswordResponse> {
-    try {
-      const response = await api.post<ResetPasswordResponse>("/auth/reset-password", data);
-      return response.data;
-    } catch (err: unknown) {
-      if (axios.isAxiosError(err) && err.response?.data) {
-        const detail = (err.response.data as ApiError).detail;
-        throw new Error(typeof detail === "string" ? detail : "Failed to reset password.");
-      }
-      throw new Error(err instanceof Error ? err.message : "An unexpected error occurred.");
-    }
+    return postAuth<ResetPasswordResponse>("reset-password", data, "Could not reset your password.", {
+      message: "Your password has been updated.",
+    });
   },
 
   async setupMfa(): Promise<MFASetupResponse> {
@@ -207,4 +139,3 @@ export const authRepository = {
     await api.post("/auth/mfa/disable", data);
   }
 };
-

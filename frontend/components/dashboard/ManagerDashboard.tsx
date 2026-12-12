@@ -9,6 +9,7 @@ import { LoadingState } from "@/components/common/LoadingState";
 import { ErrorState } from "@/components/common/ErrorState";
 import { EmployeeResponse } from "@/types/hr";
 import { WorkflowExecutionResponse } from "@/types/workflow";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
@@ -54,16 +55,16 @@ export function ManagerDashboard() {
   const pendingApprovals = executions.filter(e => e.status === "pending");
 
   return (
-    <div className="flex flex-col h-full space-y-8 max-w-7xl mx-auto w-full pb-12">
+    <div className="flex flex-col space-y-6 max-w-7xl mx-auto w-full pb-12">
       
       {/* Welcome Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 py-2">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             Manager Overview
           </h1>
           <p className="text-sm font-medium text-muted-foreground mt-1">
-            Welcome back, {user?.name || "Manager"} • {new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
+            Welcome back, {user?.name || "Manager"} â€¢ {new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -74,30 +75,30 @@ export function ManagerDashboard() {
       </div>
       
       {/* Real Metrics Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 min-[540px]:grid-cols-2 xl:grid-cols-4 gap-4">
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Team Size</span>
+              <span className="text-xs font-medium text-muted-foreground">Team Size</span>
               <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
                 <Users className="w-4 h-4 text-primary" />
               </div>
             </div>
-            <div className="text-3xl font-bold text-foreground tracking-tight">{team.length}</div>
+            <div className="text-3xl font-semibold tabular-nums text-foreground tracking-tight">{team.length}</div>
           </CardContent>
         </Card>
         
         <Card className={pendingApprovals.length > 0 ? "border-warning/30 bg-warning/5 relative overflow-hidden" : ""}>
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <span className={`text-[11px] font-bold uppercase tracking-widest ${pendingApprovals.length > 0 ? 'text-warning' : 'text-muted-foreground'}`}>
+              <span className={`text-xs font-medium ${pendingApprovals.length > 0 ? 'text-warning' : 'text-muted-foreground'}`}>
                 Pending Approvals
               </span>
               <div className={`w-8 h-8 rounded-full flex items-center justify-center ${pendingApprovals.length > 0 ? 'bg-warning/10' : 'bg-muted'}`}>
                 <ClipboardList className={`w-4 h-4 ${pendingApprovals.length > 0 ? 'text-warning' : 'text-muted-foreground'}`} />
               </div>
             </div>
-            <div className={`text-3xl font-bold tracking-tight ${pendingApprovals.length > 0 ? 'text-warning' : 'text-foreground'}`}>
+            <div className={`text-3xl font-semibold tabular-nums tracking-tight ${pendingApprovals.length > 0 ? 'text-warning' : 'text-foreground'}`}>
               {pendingApprovals.length}
             </div>
           </CardContent>
@@ -106,34 +107,34 @@ export function ManagerDashboard() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Workflow Executions</span>
+              <span className="text-xs font-medium text-muted-foreground">Workflow Executions</span>
               <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
                 <Activity className="w-4 h-4 text-primary" />
               </div>
             </div>
-            <div className="text-3xl font-bold text-foreground tracking-tight">{workflowPerformance.reduce((a, b) => a + (b.total_executions || 0), 0)}</div>
+            <div className="text-3xl font-semibold tabular-nums text-foreground tracking-tight">{workflowPerformance.reduce((a, b) => a + (b.total_executions || 0), 0)}</div>
           </CardContent>
         </Card>
 
         <Card className="opacity-70 bg-surface/50">
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Team Absences</span>
+              <span className="text-xs font-medium text-muted-foreground">Team Absences</span>
               <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center">
                 <Clock className="w-4 h-4 text-muted-foreground" />
               </div>
             </div>
-            <div className="text-3xl font-bold text-muted-foreground tracking-tight">0</div>
+            <div className="text-3xl font-semibold tabular-nums text-muted-foreground tracking-tight">0</div>
           </CardContent>
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-4">
         
         {/* Approvals Action Required */}
         <Card className="flex flex-col overflow-hidden">
           <CardHeader className="border-b border-border/40 pb-4">
-            <CardTitle className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+            <CardTitle className="text-xs font-medium text-muted-foreground">
               Requires Action
             </CardTitle>
           </CardHeader>
@@ -170,7 +171,7 @@ export function ManagerDashboard() {
         {/* Team Members */}
         <Card className="flex flex-col">
           <CardHeader className="border-b border-border/40 pb-4 flex flex-row items-center justify-between">
-            <CardTitle className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+            <CardTitle className="text-xs font-medium text-muted-foreground">
               Direct Reports
             </CardTitle>
             <Button variant="outline" size="sm" className="h-8 text-[11px] px-3 shadow-none border-transparent hover:bg-surface-hover/80" onClick={() => router.push('/dashboard/hr')}>
@@ -186,7 +187,7 @@ export function ManagerDashboard() {
             ) : (
               <div className="flex-1 overflow-auto max-h-[350px]">
                 {team.map(emp => (
-                  <div key={emp.id} className="flex items-center justify-between p-4 border-b border-border/40 hover:bg-surface-hover/40 transition-colors cursor-pointer last:border-0 group" onClick={() => router.push(`/dashboard/hr/${emp.id}`)}>
+                  <Link key={emp.id} href={`/dashboard/hr/employees/${emp.id}`} className="flex items-center justify-between p-4 border-b border-border/40 hover:bg-surface-hover/40 transition-colors cursor-pointer last:border-0 group">
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 rounded-full bg-primary/5 text-primary flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-primary/10 transition-colors">
                         {emp.first_name[0]}{emp.last_name[0]}
@@ -197,7 +198,7 @@ export function ManagerDashboard() {
                       </div>
                     </div>
                     <ArrowRight className="w-4 h-4 text-muted-foreground/40 group-hover:text-foreground transition-colors" />
-                  </div>
+                  </Link>
                 ))}
               </div>
             )}
@@ -206,10 +207,10 @@ export function ManagerDashboard() {
       </div>
       
       {/* Team Analytics */}
-      <div className="grid grid-cols-1 gap-8">
+      <div className="grid grid-cols-1 gap-5">
         <Card className="flex flex-col overflow-hidden">
           <CardHeader className="border-b border-border/40 pb-4">
-            <CardTitle className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+            <CardTitle className="text-xs font-medium text-muted-foreground">
               Team Workflow Performance
             </CardTitle>
           </CardHeader>

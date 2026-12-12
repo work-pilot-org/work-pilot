@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { hrRepository } from "@/repositories/hrRepository";
 import { EmployeeResponse } from "@/types/hr";
 import { useRouter } from "next/navigation";
@@ -35,7 +35,7 @@ export function EmployeesTab({ refreshTrigger = 0 }: { refreshTrigger?: number }
   // Detail Drawer State
   const [selectedEmployee, setSelectedEmployee] = useState<EmployeeResponse | null>(null);
 
-  const fetchEmployees = async () => {
+  const fetchEmployees = useCallback(async () => {
     try {
       setIsLoading(true);
       setError(null);
@@ -51,11 +51,11 @@ export function EmployeesTab({ refreshTrigger = 0 }: { refreshTrigger?: number }
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [searchKeyword, currentPage]);
 
   useEffect(() => {
     fetchEmployees();
-  }, [searchKeyword, currentPage, refreshTrigger]);
+  }, [fetchEmployees, refreshTrigger]);
 
   const handleDeactivate = async (e: React.MouseEvent, id: string) => {
     e.stopPropagation();

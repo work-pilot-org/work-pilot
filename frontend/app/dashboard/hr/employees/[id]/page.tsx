@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { hrRepository } from "@/repositories/hrRepository";
 import { EmployeeResponse } from "@/types/hr";
@@ -21,7 +21,7 @@ export default function EmployeeDetailsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchEmployee = async () => {
+  const fetchEmployee = useCallback(async () => {
     if (!employeeId) return;
     try {
       setIsLoading(true);
@@ -33,11 +33,11 @@ export default function EmployeeDetailsPage() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [employeeId]);
 
   useEffect(() => {
     fetchEmployee();
-  }, [employeeId]);
+  }, [fetchEmployee]);
 
   if (isLoading) {
     return <LoadingState message="Loading employee profile..." className="py-12" />;
@@ -102,7 +102,7 @@ export default function EmployeeDetailsPage() {
             </h1>
             <p className="text-muted-foreground font-medium flex items-center gap-2">
               <Briefcase className="w-4 h-4" />
-              {employee.employment_type} • {employee.employee_code}
+              {employee.employment_type} â€¢ {employee.employee_code}
             </p>
           </div>
           

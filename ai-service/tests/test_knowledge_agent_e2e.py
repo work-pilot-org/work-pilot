@@ -377,7 +377,9 @@ async def test_router_overwrites_client_x_tenant_id(monkeypatch):
     mock_coordinator = MockCoordinator()
     
     # Mock JWT user representation
-    mock_user = {"tenant_id": "tenant-trusted-jwt-a"}
+    mock_user = {"tenant_id": "tenant-trusted-jwt-a", "sub": "11111111-1111-4111-8111-111111111111"}
+    conversations = MagicMock()
+    monkeypatch.setitem(chat.__globals__, "ConversationService", lambda db: conversations)
     mock_request = MockRequest({
         "authorization": "Bearer token",
         "x-tenant-id": "tenant-attacker-b"
@@ -392,6 +394,7 @@ async def test_router_overwrites_client_x_tenant_id(monkeypatch):
     )
 
     assert result["success"] is True
+    assert conversations.get_or_create_conversation.call_args.kwargs["tenant_id"] == mock_user["tenant_id"]
     # The attacker's header must be completely overwritten by the JWT's tenant_id value
     assert mock_coordinator.last_headers.get("x-tenant-id") == "tenant-trusted-jwt-a"
 

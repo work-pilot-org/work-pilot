@@ -13,18 +13,15 @@ export default function EmployeesPage() {
   const router = useRouter();
 
   return (
-    <div className="flex flex-col h-full space-y-8 max-w-7xl mx-auto pb-12">
+    <div className="flex flex-col space-y-6 max-w-7xl mx-auto pb-12">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">Team</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">Team</h1>
           <p className="text-muted-foreground mt-1 text-sm">Manage your organization, team members, and access roles.</p>
         </div>
         <RequireRole allowedRoles={["ORG_ADMIN", "HR_ADMIN"]}>
           <div className="flex items-center gap-3">
-            <Button variant="outline" className="bg-surface shadow-sm hover:bg-surface-hover">
-              Import
-            </Button>
             <Button onClick={() => router.push("/dashboard/hr/create")} className="shadow-sm">
               <UserPlus className="mr-2 h-4 w-4" />
               Invite employee

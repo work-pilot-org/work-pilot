@@ -75,7 +75,7 @@ export function EmployeeDashboard() {
   const checkedOut = !!attendance?.check_out;
 
   return (
-    <div className="flex flex-col space-y-8 max-w-7xl mx-auto w-full">
+    <div className="flex flex-col space-y-6 max-w-7xl mx-auto w-full">
       {/* Welcome Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 py-2">
         <div className="flex items-center gap-5">
@@ -83,7 +83,7 @@ export function EmployeeDashboard() {
             {profile?.first_name?.[0] || ""}{profile?.last_name?.[0] || ""}
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               Welcome back, {profile?.first_name || user?.name || "Employee"}
             </h1>
             <p className="text-sm font-medium text-muted-foreground mt-1">
@@ -96,20 +96,20 @@ export function EmployeeDashboard() {
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
         
         {/* Main Content Area */}
-        <div className="lg:col-span-2 flex flex-col gap-8">
+        <div className="xl:col-span-2 flex flex-col gap-5">
           
           <Card>
             <CardHeader className="border-b border-border/40 pb-4">
-              <CardTitle className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+              <CardTitle className="text-xs font-medium text-muted-foreground flex items-center gap-2">
                 <UserCircle2 className="w-4 h-4" /> My Profile
               </CardTitle>
             </CardHeader>
             <CardContent>
               {profile ? (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6">
+                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-6">
                   <div>
                     <dt className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1.5">Employee Code</dt>
                     <dd className="text-sm font-semibold text-foreground">{profile.employee_code}</dd>
@@ -143,7 +143,7 @@ export function EmployeeDashboard() {
           
           <Card>
             <CardHeader className="border-b border-border/40 pb-4">
-              <CardTitle className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+              <CardTitle className="text-xs font-medium text-muted-foreground flex items-center gap-2">
                 <Clock className="w-4 h-4" /> Today's Log
               </CardTitle>
             </CardHeader>
@@ -152,18 +152,18 @@ export function EmployeeDashboard() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-6">
                   <div className="bg-surface border border-border/60 shadow-[var(--shadow-subtle)] p-5 rounded-xl text-center">
                     <span className="block text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1.5">Time In</span>
-                    <span className="text-2xl font-bold text-foreground tracking-tight">{formatTime(attendance.check_in)}</span>
+                    <span className="text-2xl font-semibold text-foreground tracking-tight">{formatTime(attendance.check_in)}</span>
                   </div>
                   <div className="bg-surface border border-border/60 shadow-[var(--shadow-subtle)] p-5 rounded-xl text-center">
                     <span className="block text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1.5">Time Out</span>
-                    <span className="text-2xl font-bold text-foreground tracking-tight">{formatTime(attendance.check_out)}</span>
+                    <span className="text-2xl font-semibold text-foreground tracking-tight">{formatTime(attendance.check_out)}</span>
                   </div>
                   <div className="bg-primary/5 border border-primary/10 p-5 rounded-xl text-center relative overflow-hidden">
                     <div className="absolute top-0 right-0 p-3 opacity-10">
                       <Clock className="w-12 h-12 text-primary" />
                     </div>
                     <span className="relative z-10 block text-[10px] font-bold text-primary uppercase tracking-widest mb-1.5">Hours Logged</span>
-                    <span className="relative z-10 text-2xl font-bold text-primary tracking-tight">{formatMinutes(attendance.working_minutes)}</span>
+                    <span className="relative z-10 text-2xl font-semibold text-primary tracking-tight">{formatMinutes(attendance.working_minutes)}</span>
                   </div>
                 </div>
               ) : (
@@ -177,14 +177,14 @@ export function EmployeeDashboard() {
         </div>
 
         {/* Action Sidebar (Right Side) */}
-        <div className="lg:col-span-1 flex flex-col gap-8">
+        <div className="xl:col-span-1 flex flex-col gap-5">
           
           <Card className="overflow-hidden relative shadow-[var(--shadow-sm)] border-border/80">
             {/* Subtle background decoration */}
             <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary/5 rounded-full blur-2xl -z-10" />
             
             <CardHeader className="pb-2 pt-6 border-none">
-              <CardTitle className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Today's Shift</CardTitle>
+              <CardTitle className="text-xs font-medium text-muted-foreground">Today's Shift</CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
               

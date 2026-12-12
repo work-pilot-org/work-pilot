@@ -57,11 +57,11 @@
 @layer base {
   :root {
     /* Premium neutral palette */
-    --background: #fafafb; /* Very soft light gray/white */
-    --foreground: #111827; /* Gray 900 for crisp contrast */
+    --background: #f5f8f8;
+    --foreground: #142f32;
     
     --surface: #ffffff;
-    --surface-hover: #f3f4f6; /* Gray 100 */
+    --surface-hover: #edf4f3;
     --surface-elevated: #ffffff;
 
     --card: #ffffff;
@@ -70,18 +70,18 @@
     --popover: #ffffff;
     --popover-foreground: #111827;
     
-    /* Primary (Sophisticated Deep Blue) */
-    --primary: #0f172a; /* Slate 900 - very premium default */
+    /* Primary (Workspace teal) */
+    --primary: #07685f;
     --primary-foreground: #ffffff;
-    --primary-hover: #1e293b; /* Slate 800 */
+    --primary-hover: #064d48;
     
-    --muted: #f3f4f6; /* Gray 100 */
-    --muted-foreground: #6b7280; /* Gray 500 */
+    --muted: #edf4f3;
+    --muted-foreground: #52656c;
     
-    --border: #e5e7eb; /* Gray 200 */
+    --border: #dbe5e4;
     --border-strong: #d1d5db; /* Gray 300 */
     
-    --destructive: #ef4444; 
+    --destructive: #bd303b;
     --destructive-foreground: #ffffff;
 
     --success: #10b981;
@@ -90,6 +90,15 @@
     --warning: #f59e0b;
     --warning-foreground: #ffffff;
   }
+
+  :where(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  button:enabled { cursor: pointer; }
+  :where(h1, h2, h3) { text-wrap: balance; }
+  :where(th, td) { font-variant-numeric: tabular-nums; }
 
   body {
     background-color: var(--background);

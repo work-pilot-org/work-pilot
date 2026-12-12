@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { workflowRepository } from "@/repositories/workflowRepository";
 import { WorkflowExecutionResponse } from "@/types/workflow";
@@ -21,7 +21,7 @@ export default function WorkflowDetailsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchDetails = async () => {
+  const fetchDetails = useCallback(async () => {
     if (!executionId) return;
     try {
       setIsLoading(true);
@@ -37,11 +37,11 @@ export default function WorkflowDetailsPage() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [executionId]);
 
   useEffect(() => {
     fetchDetails();
-  }, [executionId]);
+  }, [fetchDetails]);
 
   const handleApprove = async () => {
     try {
@@ -177,7 +177,7 @@ export default function WorkflowDetailsPage() {
                         {record.step_name || "Workflow Step"}
                       </p>
                       <p className="text-xs text-muted-foreground mt-0.5">
-                        {new Date(record.created_at || 0).toLocaleString()} • {record.actor || "System"}
+                        {new Date(record.created_at || 0).toLocaleString()} â€¢ {record.actor || "System"}
                       </p>
                       {record.comments && (
                         <div className="mt-2 text-sm text-muted-foreground bg-surface-hover p-3 rounded-md border border-border">

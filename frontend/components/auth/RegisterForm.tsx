@@ -1,22 +1,27 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Eye, EyeOff } from "lucide-react";
+import { Check, Circle, Sparkles, CircleCheck } from "lucide-react";
 import { registerUseCase } from "@/use-cases/auth/register";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/authStore";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
-import { Label } from "@/components/ui/Label";
+import { AuthField, AuthHeading, AuthSubmit, SwitchAuth } from "./AuthFields";
+
+const rules = [
+  { label: "8–128 characters", test: (s: string) => s.length >= 8 && s.length <= 128 },
+  { label: "Upper & lowercase", test: (s: string) => /\p{Lu}/u.test(s) && /\p{Ll}/u.test(s) },
+  { label: "Number", test: (s: string) => /\p{Nd}/u.test(s) },
+  { label: "Symbol", test: (s: string) => /[^\p{L}\p{N}]/u.test(s) },
+];
 
 const registerSchema = z.object({
-  company_name: z.string().min(2, "Company name must be at least 2 characters"),
-  full_name: z.string().min(2, "Full name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
-  password: z.string().min(8, "Password must be at least 8 characters"),
+  company_name: z.string().trim().max(255).min(2, "Company name must be at least 2 characters"),
+  full_name: z.string().trim().max(255).min(2, "Full name must be at least 2 characters"),
+  email: z.string().trim().email("Please enter a valid email address"),
+  password: z.string().refine(value => rules.every(rule => rule.test(value)), "Meet all four password requirements."),
   confirm_password: z.string().min(1, "Please confirm your password"),
 }).refine((data) => data.password === data.confirm_password, {
   message: "Passwords do not match",
@@ -43,6 +48,7 @@ export default function RegisterForm() {
 
   const {
     register,
+    control,
     handleSubmit,
     setValue,
     formState: { errors },
@@ -51,13 +57,12 @@ export default function RegisterForm() {
     defaultValues: { company_name: "", full_name: "", email: "", password: "", confirm_password: "" },
   });
 
+  const password = useWatch({ control, name: "password" });
+
   const generateAndSetPassword = () => {
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
-    let pwd = "";
-    for (let i = 0; i < 14; i++) {
-      pwd += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    pwd += "A1!";
+    const bytes = crypto.getRandomValues(new Uint8Array(18));
+    const pwd = Array.from(bytes, byte => chars[byte % chars.length]).join("") + "aA1!";
     setValue("password", pwd, { shouldValidate: true });
     setValue("confirm_password", pwd, { shouldValidate: true });
     setShowPassword(false);
@@ -82,109 +87,68 @@ export default function RegisterForm() {
       setError(result.error || "An error occurred");
       setIsLoading(false);
     } else {
-      setSuccessMsg(result.data?.message || "Successfully registered! Redirecting...");
+      setSuccessMsg(result.data?.company_name
+        ? `${result.data.company_name} is ready. Sign in with your work email to continue.`
+        : "Your workspace is ready.");
       setTimeout(() => {
         router.push("/login");
-      }, 1500);
+      }, 3000);
     }
   };
 
+  if (successMsg) {
+    return (
+      <div role="status">
+        <CircleCheck className="mb-5 size-10 text-primary" />
+        <AuthHeading title="Workspace created">{successMsg}</AuthHeading>
+        <p className="text-sm text-muted-foreground">Taking you to sign in…</p>
+      </div>
+    );
+  }
+
   return (
-    <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
-      <div className="space-y-2">
-        <Label htmlFor="company_name">Company Name</Label>
-        <Input
-          id="company_name"
-          type="text"
-          placeholder="Workpilot Inc."
-          {...register("company_name")}
-          error={!!errors.company_name}
-        />
-        {errors.company_name && <p className="text-destructive text-xs">{errors.company_name.message}</p>}
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="full_name">Full Name</Label>
-        <Input
-          id="full_name"
-          type="text"
-          placeholder="John Doe"
-          {...register("full_name")}
-          error={!!errors.full_name}
-        />
-        {errors.full_name && <p className="text-destructive text-xs">{errors.full_name.message}</p>}
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="email">Work Email</Label>
-        <Input
-          id="email"
-          type="email"
-          placeholder="name@company.com"
-          {...register("email")}
-          error={!!errors.email}
-        />
-        {errors.email && <p className="text-destructive text-xs">{errors.email.message}</p>}
-      </div>
-
-      <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <Label htmlFor="password">Password</Label>
-            <div className="flex items-center gap-2">
-              <button type="button" onClick={clearPassword} className="text-muted-foreground hover:text-destructive text-xs font-medium">Clear</button>
-              <button type="button" onClick={generateAndSetPassword} className="text-primary hover:underline text-xs font-medium">Generate</button>
-            </div>
-          </div>
-          <div className="relative">
-            <Input
-              id="password"
-              type={showPassword ? "text" : "password"}
-              placeholder="••••••••"
-              {...register("password")}
-              error={!!errors.password}
-              className="pr-10"
-            />
-            <button 
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-muted-foreground hover:text-foreground"
-            >
-              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-            </button>
-          </div>
-          {errors.password && <p className="text-destructive text-xs">{errors.password.message}</p>}
+    <>
+      <AuthHeading title="Create your workspace">Set up your company and your admin account.</AuthHeading>
+      <form noValidate className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <AuthField id="full_name" label="Full name" autoComplete="name" placeholder="Alex Morgan"
+            error={errors.full_name?.message} {...register("full_name")} />
+          <AuthField id="company_name" label="Company name" autoComplete="organization" placeholder="Acme"
+            error={errors.company_name?.message} {...register("company_name")} />
         </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="confirm_password">Confirm Password</Label>
-          <div className="relative">
-            <Input
-              id="confirm_password"
-              type={showConfirmPassword ? "text" : "password"}
-              placeholder="••••••••"
-              {...register("confirm_password")}
-              error={!!errors.confirm_password}
-              className="pr-10"
-            />
-            <button 
-              type="button"
-              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-muted-foreground hover:text-foreground"
-            >
-              {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-            </button>
-          </div>
-          {errors.confirm_password && <p className="text-destructive text-xs">{errors.confirm_password.message}</p>}
+        <AuthField id="email" label="Work email" type="email" autoComplete="email" autoCapitalize="none"
+          placeholder="you@company.com" error={errors.email?.message} {...register("email")} />
+        <div>
+          <AuthField id="password" label="Password" type={showPassword ? "text" : "password"}
+            autoComplete="new-password" placeholder="Create a password" aria-describedby="password-rules"
+            reveal={showPassword} onReveal={() => setShowPassword(!showPassword)}
+            action={<div className="flex items-center gap-3 text-[13px]">
+              {password && <button type="button" onClick={clearPassword} className="text-muted-foreground hover:underline">Clear</button>}
+              <button type="button" onClick={generateAndSetPassword} className="flex items-center gap-1 text-primary hover:underline">
+                <Sparkles className="size-3.5" /> Generate
+              </button>
+            </div>}
+            error={errors.password?.message} {...register("password", { deps: ["confirm_password"] })} />
+          <ul id="password-rules" className="mt-2.5 grid grid-cols-2 gap-x-2 gap-y-1.5 text-xs">
+            {rules.map(({ label, test }) => {
+              const met = test(password);
+              return (
+                <li key={label} className={`flex items-center gap-1.5 ${met ? "font-medium text-primary" : "text-muted-foreground"}`}>
+                  {met ? <Check className="size-3.5" /> : <Circle className="mx-0.5 size-2.5" />}
+                  <span className="sr-only">{met ? "Met" : "Required"}</span>{label}
+                </li>
+              );
+            })}
+          </ul>
         </div>
-      </div>
-
-      {error && <div className="text-destructive text-sm font-medium mt-2 bg-destructive/10 p-3 rounded-md border border-destructive/20">{error}</div>}
-      {successMsg && <div className="text-green-700 text-sm font-medium mt-2 bg-green-50 p-3 rounded-md border border-green-200">{successMsg}</div>}
-
-      <Button type="submit" className="w-full mt-4" isLoading={isLoading}>
-        Create Account
-      </Button>
-    </form>
+        <AuthField id="confirm_password" label="Confirm password" type={showConfirmPassword ? "text" : "password"}
+          autoComplete="new-password" placeholder="Re-enter your password" error={errors.confirm_password?.message}
+          reveal={showConfirmPassword} onReveal={() => setShowConfirmPassword(!showConfirmPassword)}
+          {...register("confirm_password")} />
+        {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-destructive">{error}</p>}
+        <AuthSubmit loading={isLoading}>{isLoading ? "Creating workspace…" : "Create workspace"}</AuthSubmit>
+      </form>
+      <SwitchAuth register />
+    </>
   );
 }

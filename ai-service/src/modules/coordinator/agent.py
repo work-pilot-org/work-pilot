@@ -9,7 +9,7 @@ and Tool Executor, strictly avoiding any business logic execution itself.
 
 from typing import Any
 
-from shared_infrastructure.core.config import settings
+from modules.coordinator.exceptions import UnknownDomainError
 from core.logger import get_logger
 
 from modules.coordinator.intent_detector import intent_detector
@@ -51,6 +51,14 @@ class CoordinatorAgent:
             # 1. Intent Detection (Figures out Domain and Intent)
             intent_classification = await intent_detector.detect_intent(user_message)
             
+            if intent_classification.domain == "general":
+                if intent_classification.intent == "GREETING":
+                    return "Hello! I'm your WorkPilot AI assistant. How can I help?"
+                if intent_classification.intent == "THANKS":
+                    return "You're welcome!"
+            if intent_classification.domain == "unknown":
+                raise UnknownDomainError(intent_classification.domain)
+
             # 2. Planning (Breaks the intent down into logical steps)
             execution_plan = await orchestration_planner.generate_plan(
                 user_message=user_message, 
