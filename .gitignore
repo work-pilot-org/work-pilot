@@ -299,3 +299,6 @@ api_analysis.json
 audit_results.json
 api_audit_report.md
 .dockerignore
+
+# Terraform local provider cache
+terraform/.terraform/
