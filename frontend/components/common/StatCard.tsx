@@ -17,7 +17,7 @@ export function StatCard({ title, value, icon: Icon, trend, trendUp, colorClass 
     <Card>
       <CardContent className="p-6 flex flex-col justify-between h-full">
         <div className="flex justify-between items-start">
-          <h3 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{title}</h3>
+          <h3 className="metric-label">{title}</h3>
           <div className={`w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center`}>
             <Icon className="w-4 h-4 text-primary" />
           </div>

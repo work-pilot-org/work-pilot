@@ -1,5 +1,7 @@
 "use client";
 
+import { AuthShell } from "@/components/auth/AuthShell";
+
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { invitationRepository } from "@/repositories/invitationRepository";
@@ -107,53 +109,53 @@ export default function AcceptInvitationPage() {
 
   if (error || !validation || !validation.valid) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 py-12 sm:px-6 lg:px-8">
+      <AuthShell scene="register">
         <div className="sm:mx-auto sm:w-full sm:max-w-md">
-          <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10 text-center space-y-4">
-            <h2 className="text-2xl font-bold text-red-600">Invalid Invitation</h2>
-            <p className="text-gray-600">{error || "This invitation is invalid or has expired."}</p>
+          <div className="space-y-4 break-words">
+            <h1 className="text-2xl font-bold text-red-600">Invalid Invitation</h1>
+            <p className="text-muted-foreground">{error || "This invitation is invalid or has expired."}</p>
             <Button onClick={() => router.push("/")} className="w-full">
               Return to Home
             </Button>
           </div>
         </div>
-      </div>
+      </AuthShell>
     );
   }
 
   // Handle Mismatched Authenticated User
   if (validation.user_exists && isAuthenticated && user?.email !== validation.email) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 py-12 sm:px-6 lg:px-8">
+      <AuthShell scene="register">
         <div className="sm:mx-auto sm:w-full sm:max-w-md">
-          <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10 text-center space-y-4">
-            <h2 className="text-2xl font-bold text-gray-900">Account Mismatch</h2>
-            <p className="text-gray-600">
+          <div className="space-y-4 break-words">
+            <h1 className="text-2xl font-bold text-foreground">Account Mismatch</h1>
+            <p className="text-muted-foreground">
               You are currently logged in as <strong>{user?.email}</strong>, but this invitation is for <strong>{validation.email}</strong>.
             </p>
-            <p className="text-sm text-gray-500">Please sign out and sign back in with the invited account.</p>
+            <p className="text-sm text-muted-foreground">Please sign out and sign back in with the invited account.</p>
             <Button onClick={handleLogout} className="w-full" variant="outline">
               Sign Out
             </Button>
           </div>
         </div>
-      </div>
+      </AuthShell>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center mb-6">
-        <h2 className="text-3xl font-bold tracking-tight text-gray-900">
+    <AuthShell scene="register">
+      <div className="mb-6">
+        <h1 className="auth-title">
           Join {validation.company_name || "the Team"}
-        </h2>
-        <p className="mt-2 text-sm text-gray-600">
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
           You have been invited as a {validation.role?.replace("_", " ")}.
         </p>
       </div>
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+        <div className="space-y-4">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <Label htmlFor="email">Email</Label>
@@ -162,7 +164,7 @@ export default function AcceptInvitationPage() {
                 type="email"
                 value={validation.email || ""}
                 disabled
-                className="bg-gray-50"
+                className="bg-background"
               />
             </div>
 
@@ -203,11 +205,11 @@ export default function AcceptInvitationPage() {
                 </div>
               </>
             ) : (
-              <div className="rounded-md bg-blue-50 p-4 mb-4">
+              <div className="rounded-md bg-muted p-4 mb-4">
                 <div className="flex">
                   <div className="ml-3">
-                    <h3 className="text-sm font-medium text-blue-800">Account already exists</h3>
-                    <div className="mt-2 text-sm text-blue-700">
+                    <h3 className="text-sm font-medium text-primary">Account already exists</h3>
+                    <div className="mt-2 text-sm text-primary">
                       <p>You can accept this invitation immediately since you are logged in.</p>
                     </div>
                   </div>
@@ -221,6 +223,6 @@ export default function AcceptInvitationPage() {
           </form>
         </div>
       </div>
-    </div>
+    </AuthShell>
   );
 }

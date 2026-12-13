@@ -15,7 +15,7 @@ import {
   Cell
 } from "recharts";
 
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
+const COLORS = ['#07685f', '#54ac9f', '#e9ac43', '#c86644', '#275f78'];
 
 interface BarChartProps {
   data: any[];
@@ -68,7 +68,7 @@ export function CustomPieChart({ data, dataKey, nameKey }: PieChartProps) {
             labelLine={false}
             label={({ name, percent }) => `${name}: ${((percent || 0) * 100).toFixed(0)}%`}
             outerRadius={80}
-            fill="#8884d8"
+            fill="#07685f"
             dataKey={dataKey}
             nameKey={nameKey}
           >

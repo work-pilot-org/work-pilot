@@ -92,7 +92,7 @@ export const LoginForm = () => {
         {preAuthToken ? (
           <AuthField key="code" id="totpCode" label="Verification code" type="text" inputMode="numeric"
             autoComplete="one-time-code" autoFocus maxLength={6} placeholder="000000"
-            className="text-center font-mono tracking-[0.3em]" error={errors.totpCode?.message}
+            className="text-center tabular-nums tracking-[0.3em]" error={errors.totpCode?.message}
             {...register("totpCode", {
               onChange: e => setValue("totpCode", e.target.value.replace(/\D/g, "")),
             })} />

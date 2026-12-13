@@ -73,7 +73,7 @@ export default function LeaveTypesPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Leave Types</h1>
+        <h1 className="page-title">Leave Types</h1>
         <Button onClick={() => setIsModalOpen(true)} className="gap-2">
           <Plus className="w-4 h-4" />
           Add Leave Type
@@ -168,7 +168,7 @@ export default function LeaveTypesPage() {
                   id="is_paid" 
                   checked={formData.is_paid}
                   onChange={(e) => setFormData({...formData, is_paid: e.target.checked})}
-                  className="rounded border-gray-300 text-primary focus:ring-primary"
+                  className="rounded border-border-strong text-primary focus:ring-primary"
                 />
                 <Label htmlFor="is_paid" className="cursor-pointer">Is Paid Leave</Label>
               </div>
@@ -179,13 +179,13 @@ export default function LeaveTypesPage() {
                   id="carry_forward" 
                   checked={formData.carry_forward}
                   onChange={(e) => setFormData({...formData, carry_forward: e.target.checked})}
-                  className="rounded border-gray-300 text-primary focus:ring-primary"
+                  className="rounded border-border-strong text-primary focus:ring-primary"
                 />
                 <Label htmlFor="carry_forward" className="cursor-pointer">Allow Carry Forward</Label>
               </div>
             </form>
             
-            <div className="p-4 border-t bg-gray-50 flex justify-end gap-2">
+            <div className="p-4 border-t bg-background flex justify-end gap-2">
               <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>
                 Cancel
               </Button>

@@ -40,7 +40,7 @@ export function MyAssets() {
     <div className="space-y-6 max-w-5xl mx-auto">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-foreground">My Assets</h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">My Assets</h2>
           <p className="text-muted-foreground mt-1">View IT assets assigned to you.</p>
         </div>
       </div>
@@ -56,7 +56,7 @@ export function MyAssets() {
       {assets.length > 0 && (
         <div className="bg-surface border border-border rounded-xl overflow-hidden">
           <table className="w-full text-left text-sm whitespace-nowrap">
-            <thead className="bg-surface-hover border-b border-border text-xs uppercase tracking-wider text-muted-foreground">
+            <thead className="bg-surface-hover border-b border-border text-xs tracking-wide text-muted-foreground">
               <tr>
                 <th className="px-6 py-4 font-medium">Asset Name</th>
                 <th className="px-6 py-4 font-medium">Category</th>
@@ -75,7 +75,7 @@ export function MyAssets() {
                     </div>
                   </td>
                   <td className="px-6 py-4">{asset.category}</td>
-                  <td className="px-6 py-4 font-mono text-xs text-muted-foreground">{asset.serial_number || "—"}</td>
+                  <td className="px-6 py-4 tabular-nums text-xs text-muted-foreground">{asset.serial_number || "—"}</td>
                   <td className="px-6 py-4">
                     <Badge variant={asset.status === 'ASSIGNED' ? 'success' : 'secondary'}>
                       {asset.status}

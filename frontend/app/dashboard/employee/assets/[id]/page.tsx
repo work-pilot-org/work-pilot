@@ -61,8 +61,8 @@ export default function AssetDetailPage() {
               <Laptop className="w-6 h-6" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-foreground">{asset.name}</h2>
-              <p className="text-sm font-mono text-muted-foreground mt-1">{asset.serial_number || "No Serial"}</p>
+              <h2 className="text-xl font-semibold text-foreground">{asset.name}</h2>
+              <p className="text-sm tabular-nums text-muted-foreground mt-1">{asset.serial_number || "No Serial"}</p>
             </div>
           </div>
           <Badge variant={asset.status === 'ASSIGNED' ? 'success' : 'secondary'}>
@@ -72,7 +72,7 @@ export default function AssetDetailPage() {
 
         <div className="p-6 grid grid-cols-2 gap-6">
           <div>
-            <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-2">Category</h3>
+            <h3 className="text-sm font-semibold text-foreground tracking-wide mb-2">Category</h3>
             <p className="text-sm text-muted-foreground">{asset.category}</p>
           </div>
         </div>

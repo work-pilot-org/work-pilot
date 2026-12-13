@@ -71,7 +71,7 @@ export default function ProbationPolicyPage() {
                 <TableCell>{policy.notice_period} days</TableCell>
                 <TableCell>
                   {policy.confirmation_required ? (
-                    <span className="text-blue-600 font-medium">Required</span>
+                    <span className="text-primary font-medium">Required</span>
                   ) : (
                     <span className="text-muted-foreground">Automatic</span>
                   )}

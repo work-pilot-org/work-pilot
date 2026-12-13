@@ -60,7 +60,7 @@ export function ManagerDashboard() {
       {/* Welcome Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 py-2">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="page-title">
             Manager Overview
           </h1>
           <p className="text-sm font-medium text-muted-foreground mt-1">
@@ -154,10 +154,10 @@ export function ManagerDashboard() {
                       <p className="text-xs text-muted-foreground mt-1">Submitted: {new Date(exec.created_at).toLocaleDateString()}</p>
                     </div>
                     <div className="flex items-center gap-2 w-full sm:w-auto">
-                      <Button variant="outline" size="sm" className="flex-1 sm:flex-none text-[11px] px-3 border-border hover:bg-success/10 hover:text-success hover:border-success/30" onClick={() => router.push('/dashboard/workflows')}>
+                      <Button variant="outline" size="sm" className="flex-1 sm:flex-none text-xs px-3 border-border hover:bg-success/10 hover:text-success hover:border-success/30" onClick={() => router.push('/dashboard/workflows')}>
                         <Check className="w-3.5 h-3.5 mr-1.5" /> Approve
                       </Button>
-                      <Button variant="outline" size="sm" className="flex-1 sm:flex-none text-[11px] px-3 border-border hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30" onClick={() => router.push('/dashboard/workflows')}>
+                      <Button variant="outline" size="sm" className="flex-1 sm:flex-none text-xs px-3 border-border hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30" onClick={() => router.push('/dashboard/workflows')}>
                         <X className="w-3.5 h-3.5 mr-1.5" /> Reject
                       </Button>
                     </div>
@@ -174,7 +174,7 @@ export function ManagerDashboard() {
             <CardTitle className="text-xs font-medium text-muted-foreground">
               Direct Reports
             </CardTitle>
-            <Button variant="outline" size="sm" className="h-8 text-[11px] px-3 shadow-none border-transparent hover:bg-surface-hover/80" onClick={() => router.push('/dashboard/hr')}>
+            <Button variant="outline" size="sm" className="h-8 text-xs px-3 shadow-none border-transparent hover:bg-surface-hover/80" onClick={() => router.push('/dashboard/hr')}>
               View Directory
             </Button>
           </CardHeader>
@@ -218,7 +218,7 @@ export function ManagerDashboard() {
             <CustomBarChart 
               data={workflowPerformance} 
               xAxisKey="workflow_name" 
-              bars={[{ key: "avg_completion_minutes", color: "#6366f1", name: "Avg Time (Min)" }]} 
+              bars={[{ key: "avg_completion_minutes", color: "#07685f", name: "Avg Time (Min)" }]}
             />
           </CardContent>
         </Card>

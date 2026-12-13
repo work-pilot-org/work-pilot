@@ -58,7 +58,7 @@ export default function NotificationsPage() {
       <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
         <div className="flex items-center gap-2 text-destructive">
           <AlertCircle className="w-6 h-6" />
-          <h1 className="text-2xl font-bold tracking-tight">Failed to Load Notifications</h1>
+          <h1 className="page-title">Failed to Load Notifications</h1>
         </div>
         <p className="text-muted-foreground">{error}</p>
         <button
@@ -75,7 +75,7 @@ export default function NotificationsPage() {
     <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
+          <h1 className="page-title flex items-center gap-2">
             <Bell className="w-6 h-6 text-primary" />
             Notifications
           </h1>
@@ -117,7 +117,7 @@ export default function NotificationsPage() {
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`text-xs font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                        className={`text-xs font-semibold px-2 py-0.5 rounded-full tracking-wide ${
                           notification.notification_type === "alert"
                             ? "bg-destructive/10 text-destructive"
                             : "bg-primary/10 text-primary"

@@ -69,7 +69,7 @@ export function MyTickets() {
     <div className="space-y-6 max-w-5xl mx-auto">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-foreground">My Tickets</h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">My Tickets</h2>
           <p className="text-muted-foreground mt-1">View and manage your IT support requests.</p>
         </div>
         <Button onClick={() => setIsCreating(true)} disabled={isCreating}>
@@ -167,7 +167,7 @@ export function MyTickets() {
       {!isCreating && tickets.length > 0 && (
         <div className="bg-surface border border-border rounded-xl overflow-hidden">
           <table className="w-full text-left text-sm whitespace-nowrap">
-            <thead className="bg-surface-hover border-b border-border text-xs uppercase tracking-wider text-muted-foreground">
+            <thead className="bg-surface-hover border-b border-border text-xs tracking-wide text-muted-foreground">
               <tr>
                 <th className="px-6 py-4 font-medium">Ticket ID</th>
                 <th className="px-6 py-4 font-medium w-full">Title</th>
@@ -179,7 +179,7 @@ export function MyTickets() {
             <tbody className="divide-y divide-border">
               {tickets.map((ticket) => (
                 <tr key={ticket.id} className="hover:bg-surface-hover/50 transition-colors">
-                  <td className="px-6 py-4 font-mono text-xs">{ticket.ticket_number}</td>
+                  <td className="px-6 py-4 tabular-nums text-xs">{ticket.ticket_number}</td>
                   <td className="px-6 py-4 font-medium text-foreground">
                     <div className="truncate max-w-[300px]">{ticket.title}</div>
                     <div className="text-xs text-muted-foreground font-normal mt-1">{ticket.category}</div>

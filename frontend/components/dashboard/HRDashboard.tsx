@@ -63,7 +63,7 @@ export function HRDashboard() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 py-2">
         <div className="flex items-center gap-4">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            <h1 className="page-title">
               HR Operations, {user?.name || "Admin"}
             </h1>
             <p className="text-sm font-medium text-muted-foreground mt-1">
@@ -217,7 +217,7 @@ export function HRDashboard() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-bold text-foreground truncate">{emp.first_name} {emp.last_name}</p>
-                      <p className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground truncate mt-0.5">{emp.employment_type} • {emp.employee_code}</p>
+                      <p className="text-xs font-medium tracking-wide text-muted-foreground truncate mt-0.5">{emp.employment_type} • {emp.employee_code}</p>
                     </div>
                     <Button variant="secondary" size="sm" onClick={() => router.push(`/dashboard/hr/employees/${emp.id}`)}>
                       View

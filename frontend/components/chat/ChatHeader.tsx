@@ -15,7 +15,7 @@ export function ChatHeader({ onClose }: ChatHeaderProps) {
         </div>
         <div>
           <h2 className="text-[13px] font-semibold text-foreground leading-tight">WorkPilot AI</h2>
-          <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-widest mt-0.5">Online</p>
+          <p className="text-xs text-muted-foreground font-medium tracking-wide mt-0.5">Online</p>
         </div>
       </div>
       <button 

@@ -20,7 +20,7 @@ export function QuickActions({ title = "Quick Actions", actions }: QuickActionsP
   return (
     <Card className="h-full">
       <CardHeader className="border-b border-border/40 pb-4">
-        <CardTitle className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{title}</CardTitle>
+        <CardTitle className="metric-label">{title}</CardTitle>
       </CardHeader>
       <CardContent className="p-4">
         <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-3">

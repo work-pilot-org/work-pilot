@@ -24,8 +24,8 @@ export default function DashboardLayout({
 
   if (!isInitialized) {
     return (
-      <div className="flex items-center justify-center min-h-dvh bg-gray-50">
-        <div className="text-gray-500">Loading workspace...</div>
+      <div className="flex items-center justify-center min-h-dvh bg-background">
+        <div className="text-muted-foreground">Loading workspace...</div>
       </div>
     );
   }

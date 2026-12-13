@@ -77,7 +77,7 @@ export function OverviewTab({ refreshTrigger = 0 }: { refreshTrigger?: number })
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Active Employees</span>
+              <span className="metric-label">Active Employees</span>
               <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
                 <Users className="w-4 h-4 text-primary" />
               </div>
@@ -89,9 +89,9 @@ export function OverviewTab({ refreshTrigger = 0 }: { refreshTrigger?: number })
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Pending Invitations</span>
-              <div className="w-8 h-8 rounded-full bg-purple-500/10 flex items-center justify-center">
-                <Mail className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+              <span className="metric-label">Pending Invitations</span>
+              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                <Mail className="w-4 h-4 text-primary" />
               </div>
             </div>
             <div className="text-3xl font-bold text-foreground tracking-tight">{pendingInvites}</div>
@@ -101,7 +101,7 @@ export function OverviewTab({ refreshTrigger = 0 }: { refreshTrigger?: number })
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Active IT Tickets</span>
+              <span className="metric-label">Active IT Tickets</span>
               <div className="w-8 h-8 rounded-full bg-warning/10 flex items-center justify-center">
                 <Ticket className="w-4 h-4 text-warning" />
               </div>
@@ -113,7 +113,7 @@ export function OverviewTab({ refreshTrigger = 0 }: { refreshTrigger?: number })
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Avg Workflow Success</span>
+              <span className="metric-label">Avg Workflow Success</span>
               <div className="w-8 h-8 rounded-full bg-success/10 flex items-center justify-center">
                 <Activity className="w-4 h-4 text-success" />
               </div>
@@ -128,7 +128,7 @@ export function OverviewTab({ refreshTrigger = 0 }: { refreshTrigger?: number })
          {/* Employee Distribution */}
          <Card className="flex flex-col">
             <CardHeader className="border-b border-border/40 pb-4">
-              <CardTitle className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Employee Distribution</CardTitle>
+              <CardTitle className="metric-label">Employee Distribution</CardTitle>
             </CardHeader>
             <CardContent className="p-6 flex-1">
               {headcount?.summary.length === 0 ? (
@@ -161,7 +161,7 @@ export function OverviewTab({ refreshTrigger = 0 }: { refreshTrigger?: number })
          {/* Workflow Performance */}
          <Card className="flex flex-col">
             <CardHeader className="border-b border-border/40 pb-4">
-              <CardTitle className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Workflow Performance</CardTitle>
+              <CardTitle className="metric-label">Workflow Performance</CardTitle>
             </CardHeader>
             <CardContent className="p-0 flex-1">
               {!workflows || workflows.length === 0 ? (
@@ -175,7 +175,7 @@ export function OverviewTab({ refreshTrigger = 0 }: { refreshTrigger?: number })
                         <span className="text-xs text-muted-foreground mt-1">Avg Duration: {item.avg_completion_minutes.toFixed(1)} min</span>
                       </div>
                       <div className="flex flex-col items-end">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-success/10 text-success">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded tracking-wide bg-success/10 text-success">
                           {item.execution_status}
                         </span>
                         <span className="text-xs text-muted-foreground mt-1.5 font-medium">{item.total_executions} executions</span>

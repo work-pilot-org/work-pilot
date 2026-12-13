@@ -34,23 +34,23 @@ export default function OrganizationLayout({
   }
 
   return (
-    <div className="flex flex-col h-full space-y-8 max-w-7xl mx-auto pb-12">
+    <div className="flex flex-col space-y-6 max-w-7xl mx-auto pb-12">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">Organization Administration</h1>
+          <h1 className="page-title">Organization Administration</h1>
           <p className="text-muted-foreground mt-1 text-sm">Manage organization structure, employees, and view analytics.</p>
         </div>
       </div>
       
       {/* Tab Navigation via App Router */}
-      <div className="flex border-b border-gray-200 overflow-x-auto">
+      <div className="flex border-b border-border overflow-x-auto">
         <Link
           href="/dashboard/organization"
           className={`flex items-center px-4 py-2 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${
             pathname === "/dashboard/organization" 
-              ? "border-indigo-500 text-indigo-600" 
-              : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+              ? "border-primary text-primary"
+              : "border-transparent text-muted-foreground hover:text-foreground hover:border-border-strong"
           }`}
         >
           <BarChart3 className="w-4 h-4 mr-2" />
@@ -60,8 +60,8 @@ export default function OrganizationLayout({
           href="/dashboard/organization/employees"
           className={`flex items-center px-4 py-2 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${
             pathname.startsWith("/dashboard/organization/employees") 
-              ? "border-indigo-500 text-indigo-600" 
-              : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+              ? "border-primary text-primary"
+              : "border-transparent text-muted-foreground hover:text-foreground hover:border-border-strong"
           }`}
         >
           <Users className="w-4 h-4 mr-2" />
@@ -71,8 +71,8 @@ export default function OrganizationLayout({
           href="/dashboard/organization/invitations"
           className={`flex items-center px-4 py-2 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${
             pathname.startsWith("/dashboard/organization/invitations") 
-              ? "border-indigo-500 text-indigo-600" 
-              : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+              ? "border-primary text-primary"
+              : "border-transparent text-muted-foreground hover:text-foreground hover:border-border-strong"
           }`}
         >
           <Mail className="w-4 h-4 mr-2" />
@@ -80,7 +80,7 @@ export default function OrganizationLayout({
         </Link>
       </div>
 
-      <div className="bg-surface rounded-xl border border-border-strong shadow-sm overflow-hidden min-h-[500px] p-6">
+      <div className="min-w-0">
         {children}
       </div>
     </div>

@@ -46,7 +46,7 @@ export function MyAttendance() {
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-foreground">My Attendance</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground">My Attendance</h2>
         <p className="text-muted-foreground mt-1">View your daily logs and timesheets.</p>
       </div>
 
@@ -64,15 +64,15 @@ export function MyAttendance() {
           {attendance ? (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
               <div className="bg-surface border border-border p-6 rounded-xl shadow-sm">
-                <span className="block text-sm font-medium text-muted-foreground mb-2 uppercase tracking-wider">Time In</span>
+                <span className="block text-sm font-medium text-muted-foreground mb-2 tracking-wide">Time In</span>
                 <span className="text-3xl font-bold text-foreground tracking-tight">{formatTime(attendance.check_in)}</span>
               </div>
               <div className="bg-surface border border-border p-6 rounded-xl shadow-sm">
-                <span className="block text-sm font-medium text-muted-foreground mb-2 uppercase tracking-wider">Time Out</span>
+                <span className="block text-sm font-medium text-muted-foreground mb-2 tracking-wide">Time Out</span>
                 <span className="text-3xl font-bold text-foreground tracking-tight">{formatTime(attendance.check_out)}</span>
               </div>
               <div className="bg-surface border border-border p-6 rounded-xl shadow-sm">
-                <span className="block text-sm font-medium text-muted-foreground mb-2 uppercase tracking-wider">Hours Logged</span>
+                <span className="block text-sm font-medium text-muted-foreground mb-2 tracking-wide">Hours Logged</span>
                 <span className="text-3xl font-bold text-foreground tracking-tight">{formatMinutes(attendance.working_minutes)}</span>
               </div>
             </div>

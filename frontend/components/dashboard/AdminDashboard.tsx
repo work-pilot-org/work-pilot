@@ -32,7 +32,7 @@ export function AdminDashboard() {
     <div className="mx-auto max-w-7xl space-y-7">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Organization overview</h1>
+          <h1 className="page-title">Organization overview</h1>
           <p className="mt-1 text-sm text-muted-foreground">Welcome back, {user?.name || "Administrator"}</p>
         </div>
         <Link href="/dashboard/organization/invitations" className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover">
