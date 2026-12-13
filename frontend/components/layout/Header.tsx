@@ -93,7 +93,7 @@ export default function Header() {
             </div>
             <div className="text-sm hidden lg:flex flex-col items-start mr-1">
               <span className="max-w-36 truncate font-semibold text-foreground">{user?.name || "User"}</span>
-              <span className="max-w-36 truncate text-xs text-muted-foreground mt-0.5 font-medium">{user?.domain || "Admin"}</span>
+              <span className="max-w-36 truncate text-[11px] text-muted-foreground mt-0.5 font-medium">{user?.domain || "Admin"}</span>
             </div>
             <ChevronDown className="w-3.5 h-3.5 text-muted-foreground hidden sm:block group-hover:text-foreground transition-colors" />
           </button>

@@ -83,7 +83,7 @@ export function EmployeeDashboard() {
             {profile?.first_name?.[0] || ""}{profile?.last_name?.[0] || ""}
           </div>
           <div>
-            <h1 className="page-title">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               Welcome back, {profile?.first_name || user?.name || "Employee"}
             </h1>
             <p className="text-sm font-medium text-muted-foreground mt-1">
@@ -151,18 +151,18 @@ export function EmployeeDashboard() {
               {attendance ? (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-6">
                   <div className="bg-surface border border-border/60 shadow-[var(--shadow-subtle)] p-5 rounded-xl text-center">
-                    <span className="block metric-label mb-1.5">Time In</span>
+                    <span className="block text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1.5">Time In</span>
                     <span className="text-2xl font-semibold text-foreground tracking-tight">{formatTime(attendance.check_in)}</span>
                   </div>
                   <div className="bg-surface border border-border/60 shadow-[var(--shadow-subtle)] p-5 rounded-xl text-center">
-                    <span className="block metric-label mb-1.5">Time Out</span>
+                    <span className="block text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1.5">Time Out</span>
                     <span className="text-2xl font-semibold text-foreground tracking-tight">{formatTime(attendance.check_out)}</span>
                   </div>
                   <div className="bg-primary/5 border border-primary/10 p-5 rounded-xl text-center relative overflow-hidden">
                     <div className="absolute top-0 right-0 p-3 opacity-10">
                       <Clock className="w-12 h-12 text-primary" />
                     </div>
-                    <span className="relative z-10 block text-xs font-bold text-primary tracking-wide mb-1.5">Hours Logged</span>
+                    <span className="relative z-10 block text-[10px] font-bold text-primary uppercase tracking-widest mb-1.5">Hours Logged</span>
                     <span className="relative z-10 text-2xl font-semibold text-primary tracking-tight">{formatMinutes(attendance.working_minutes)}</span>
                   </div>
                 </div>

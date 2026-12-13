@@ -5,7 +5,7 @@ import type { ComponentProps, ReactNode } from "react";
 export function AuthHeading({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="mb-7">
-      <h1 className="auth-title">{title}</h1>
+      <h1 className="text-[2rem] leading-tight font-semibold tracking-[-0.045em] sm:text-4xl">{title}</h1>
       <p className="mt-2 text-[15px] leading-6 text-muted-foreground">{children}</p>
     </div>
   );
@@ -30,7 +30,7 @@ export function AuthField({ label, error, id, action, reveal, onReveal, classNam
       <div className="relative">
         <input {...input} id={id} required aria-invalid={!!error}
           aria-describedby={error ? id + "-error" : input["aria-describedby"]}
-          className={`form-control h-12 ${onReveal ? "pr-12" : ""} ${className}`} />
+          className={`h-12 w-full rounded-xl border bg-white px-3.5 text-base shadow-subtle transition-colors placeholder:text-[#798689] focus:border-primary focus:ring-3 focus:ring-primary/10 focus:outline-none aria-invalid:border-destructive sm:text-[15px] ${error ? "border-destructive" : "border-[#cbd8d7]"} ${onReveal ? "pr-12" : ""} ${className}`} />
         {onReveal && (
           <button type="button" onClick={onReveal} aria-label={`${reveal ? "Hide" : "Show"} ${label.toLowerCase()}`}
             className="absolute inset-y-0 right-0 grid w-12 place-items-center rounded-lg text-muted-foreground hover:text-primary">

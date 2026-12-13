@@ -59,7 +59,7 @@ export function ITDashboard() {
       {/* Welcome Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 py-2">
         <div>
-          <h1 className="page-title">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             IT Service Desk
           </h1>
           <p className="text-sm font-medium text-muted-foreground mt-1">

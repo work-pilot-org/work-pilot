@@ -59,7 +59,7 @@
     /* Premium neutral palette */
     --background: #f5f8f8;
     --foreground: #142f32;
-
+    
     --surface: #ffffff;
     --surface-hover: #edf4f3;
     --surface-elevated: #ffffff;
@@ -68,19 +68,19 @@
     --card-foreground: var(--foreground);
 
     --popover: #ffffff;
-    --popover-foreground: var(--foreground);
-
+    --popover-foreground: #111827;
+    
     /* Primary (Workspace teal) */
     --primary: #07685f;
     --primary-foreground: #ffffff;
     --primary-hover: #064d48;
-
+    
     --muted: #edf4f3;
     --muted-foreground: #52656c;
-
+    
     --border: #dbe5e4;
-    --border-strong: #cbd8d7;
-
+    --border-strong: #d1d5db; /* Gray 300 */
+    
     --destructive: #bd303b;
     --destructive-foreground: #ffffff;
 
