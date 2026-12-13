@@ -111,15 +111,15 @@ export function EmployeeDashboard() {
               {profile ? (
                 <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-6">
                   <div>
-                    <dt className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1.5">Employee Code</dt>
+                    <dt className="metric-label mb-1.5">Employee Code</dt>
                     <dd className="text-sm font-semibold text-foreground">{profile.employee_code}</dd>
                   </div>
                   <div>
-                    <dt className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1.5">Employment Type</dt>
+                    <dt className="metric-label mb-1.5">Employment Type</dt>
                     <dd className="text-sm font-semibold text-foreground">{profile.employment_type}</dd>
                   </div>
                   <div>
-                    <dt className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1.5">Status</dt>
+                    <dt className="metric-label mb-1.5">Status</dt>
                     <dd>
                       <Badge variant={profile.employment_status === "ACTIVE" ? "success" : "secondary"}>
                         {profile.employment_status}
@@ -127,7 +127,7 @@ export function EmployeeDashboard() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1.5">Joining Date</dt>
+                    <dt className="metric-label mb-1.5">Joining Date</dt>
                     <dd className="text-sm font-semibold text-foreground">
                       {new Date(profile.joining_date).toLocaleDateString()}
                     </dd>
@@ -264,7 +264,7 @@ export function EmployeeDashboard() {
           
           {/* Quick Links as a clean list */}
           <div>
-            <h3 className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-3 px-2">Quick Actions</h3>
+            <h3 className="metric-label mb-3 px-2">Quick Actions</h3>
             <div className="flex flex-col gap-1.5">
               <button onClick={() => router.push('/dashboard/employee/attendance')} className="flex items-center justify-between p-3.5 rounded-xl hover:bg-surface-hover/80 transition-colors text-sm font-semibold text-foreground border border-transparent hover:border-border/40">
                 <div className="flex items-center gap-3"><Calendar className="w-4 h-4 text-muted-foreground" /> View Timesheets</div>

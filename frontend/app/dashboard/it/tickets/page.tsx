@@ -110,11 +110,11 @@ export default function TicketsPage() {
   };
 
   return (
-    <div className="flex flex-col h-full space-y-8 max-w-7xl mx-auto pb-12">
+    <div className="flex flex-col space-y-6 max-w-7xl mx-auto pb-12">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">IT Helpdesk</h1>
+          <h1 className="page-title">IT Helpdesk</h1>
           <p className="text-muted-foreground mt-1 text-sm">Manage service requests, report issues, and view service health.</p>
         </div>
         <div className="flex items-center gap-3">
@@ -263,7 +263,7 @@ export default function TicketsPage() {
           <div className="space-y-8 py-2">
             
             <div className="space-y-4">
-              <h3 className="text-xl font-bold text-foreground leading-tight">{selectedTicket.title}</h3>
+              <h3 className="text-xl font-semibold text-foreground leading-tight">{selectedTicket.title}</h3>
               <div className="flex items-center gap-2">
                 <Badge variant={selectedTicket.status === "RESOLVED" || selectedTicket.status === "CLOSED" ? "success" : selectedTicket.status === "OPEN" ? "warning" : "secondary"}>
                   {selectedTicket.status}

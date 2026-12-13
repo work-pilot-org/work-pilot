@@ -2,7 +2,7 @@ export default function KnowledgePage() {
   return (
     <div className="p-8 max-w-5xl mx-auto space-y-6">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-foreground">Knowledge Base</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground">Knowledge Base</h2>
         <p className="text-muted-foreground mt-1">Access company policies, IT guides, and documentation.</p>
       </div>
 

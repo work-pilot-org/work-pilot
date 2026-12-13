@@ -97,7 +97,7 @@ export default function EmployeeDetailsPage() {
           </div>
           
           <div className="flex-1 space-y-1">
-            <h1 className="text-3xl font-bold tracking-tight text-foreground">
+            <h1 className="page-title">
               {employee.first_name} {employee.last_name}
             </h1>
             <p className="text-muted-foreground font-medium flex items-center gap-2">
@@ -127,7 +127,7 @@ export default function EmployeeDetailsPage() {
         {/* Left Col: Contact & Meta */}
         <div className="lg:col-span-1 space-y-6">
           <div className="bg-surface border border-border-strong rounded-xl shadow-sm p-6 space-y-6">
-            <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">Contact Information</h3>
+            <h3 className="text-sm font-semibold text-foreground tracking-wide">Contact Information</h3>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <Phone className="w-4 h-4 text-muted-foreground mt-0.5" />
@@ -147,7 +147,7 @@ export default function EmployeeDetailsPage() {
           </div>
           
           <div className="bg-surface border border-border-strong rounded-xl shadow-sm p-6 space-y-6">
-            <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">Personal Details</h3>
+            <h3 className="text-sm font-semibold text-foreground tracking-wide">Personal Details</h3>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <UserCircle2 className="w-4 h-4 text-muted-foreground mt-0.5" />
@@ -171,7 +171,7 @@ export default function EmployeeDetailsPage() {
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-surface border border-border-strong rounded-xl shadow-sm">
             <div className="px-6 py-4 border-b border-border">
-              <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">Employment Context</h3>
+              <h3 className="text-sm font-semibold text-foreground tracking-wide">Employment Context</h3>
             </div>
             <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-8">
               <div>

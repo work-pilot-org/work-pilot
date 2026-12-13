@@ -75,7 +75,7 @@ export default function CreateEmployeePage() {
               <span>/</span>
               <span className="text-foreground font-medium">New Record</span>
             </div>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
+            <h1 className="page-title flex items-center gap-2">
               <UserPlus className="w-6 h-6 text-primary" />
               Onboard Employee
             </h1>
@@ -92,7 +92,7 @@ export default function CreateEmployeePage() {
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="bg-surface border border-border-strong rounded-xl shadow-sm overflow-hidden">
             <div className="px-6 py-4 border-b border-border bg-surface-hover/30">
-              <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">Identity & Access</h3>
+              <h3 className="text-sm font-semibold text-foreground tracking-wide">Identity & Access</h3>
             </div>
             <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
@@ -121,7 +121,7 @@ export default function CreateEmployeePage() {
 
           <div className="bg-surface border border-border-strong rounded-xl shadow-sm overflow-hidden">
             <div className="px-6 py-4 border-b border-border bg-surface-hover/30">
-              <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">Employment Details</h3>
+              <h3 className="text-sm font-semibold text-foreground tracking-wide">Employment Details</h3>
             </div>
             <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
@@ -157,7 +157,7 @@ export default function CreateEmployeePage() {
 
           <div className="bg-surface border border-border-strong rounded-xl shadow-sm overflow-hidden">
             <div className="px-6 py-4 border-b border-border bg-surface-hover/30">
-              <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">Personal Information</h3>
+              <h3 className="text-sm font-semibold text-foreground tracking-wide">Personal Information</h3>
             </div>
             <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">

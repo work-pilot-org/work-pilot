@@ -95,7 +95,7 @@ export default function AnalyticsDashboard() {
     <RequireRole allowedRoles={["ORG_ADMIN"]}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 h-full flex flex-col space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Organization Analytics</h1>
+          <h1 className="page-title">Organization Analytics</h1>
           <p className="text-muted-foreground mt-1">Monitor key metrics across HR, IT, and automated workflows.</p>
         </div>
 
@@ -164,7 +164,7 @@ export default function AnalyticsDashboard() {
                   <CustomBarChart 
                     data={workflowPerf} 
                     xAxisKey="workflow_name" 
-                    bars={[{ key: "total_executions", color: "#6366f1", name: "Executions" }]} 
+                    bars={[{ key: "total_executions", color: "#07685f", name: "Executions" }]}
                   />
                 </div>
               </div>
@@ -242,7 +242,7 @@ export default function AnalyticsDashboard() {
                   <CustomBarChart 
                     data={workflowPerf} 
                     xAxisKey="workflow_name" 
-                    bars={[{ key: "avg_completion_minutes", color: "#8b5cf6", name: "Avg Minutes" }]} 
+                    bars={[{ key: "avg_completion_minutes", color: "#275f78", name: "Avg Minutes" }]}
                   />
                 </div>
                 <div className="bg-surface p-6 rounded-xl border border-border shadow-sm">

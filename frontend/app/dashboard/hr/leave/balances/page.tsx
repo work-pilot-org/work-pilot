@@ -44,7 +44,7 @@ export default function LeaveBalancesPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Leave Balances</h1>
+        <h1 className="page-title">Leave Balances</h1>
       </div>
 
       {balances.length === 0 ? (

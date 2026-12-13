@@ -68,7 +68,7 @@ export default function ShiftPolicyPage() {
                 <TableCell className="font-bold">
                   {policy.name}
                   {policy.night_shift && (
-                    <Badge variant="outline" className="ml-2 bg-blue-50 text-blue-700">Night Shift</Badge>
+                    <Badge variant="outline" className="ml-2 bg-muted text-primary">Night Shift</Badge>
                   )}
                 </TableCell>
                 <TableCell>{policy.shift_start}</TableCell>

@@ -49,11 +49,11 @@ export default function AssetsPage() {
   if (error && assets.length === 0) return <ErrorState message={error} onRetry={fetchAssets} />;
 
   return (
-    <div className="flex flex-col h-full space-y-8 max-w-7xl mx-auto pb-12">
+    <div className="flex flex-col space-y-6 max-w-7xl mx-auto pb-12">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">Asset Inventory</h1>
+          <h1 className="page-title">Asset Inventory</h1>
           <p className="text-muted-foreground mt-1 text-sm">Manage hardware and software assets across the organization.</p>
         </div>
         <div className="flex items-center gap-3">

@@ -98,7 +98,7 @@ export default function WorkflowDetailsPage() {
             <span>/</span>
             <span className="text-foreground font-medium">Execution #{execution.id.split('-')[0]}</span>
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
+          <h1 className="page-title flex items-center gap-2">
             <Briefcase className="w-6 h-6 text-primary" />
             Workflow Execution
           </h1>
@@ -120,7 +120,7 @@ export default function WorkflowDetailsPage() {
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-surface border border-border-strong rounded-xl shadow-sm overflow-hidden">
             <div className="px-6 py-4 border-b border-border bg-surface-hover/30">
-              <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">Execution Context</h3>
+              <h3 className="text-sm font-semibold text-foreground tracking-wide">Execution Context</h3>
             </div>
             <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
@@ -150,7 +150,7 @@ export default function WorkflowDetailsPage() {
 
           <div className="bg-surface border border-border-strong rounded-xl shadow-sm overflow-hidden">
             <div className="px-6 py-4 border-b border-border bg-surface-hover/30 flex justify-between items-center">
-              <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">Audit Trail</h3>
+              <h3 className="text-sm font-semibold text-foreground tracking-wide">Audit Trail</h3>
             </div>
             {history.length === 0 ? (
               <div className="p-8 text-center text-sm text-muted-foreground">
@@ -215,7 +215,7 @@ export default function WorkflowDetailsPage() {
           )}
 
           <div className="bg-surface border border-border-strong rounded-xl shadow-sm p-6 space-y-4">
-            <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">Operations</h3>
+            <h3 className="text-sm font-semibold text-foreground tracking-wide">Operations</h3>
             <Button variant="outline" className="w-full justify-start shadow-sm" disabled={execution.status !== 'pending'}>
               <Play className="w-4 h-4 mr-2" />
               Force Execute Step

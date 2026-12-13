@@ -52,12 +52,12 @@ export default function OrganizationPage() {
 
   return (
     <RequireRole allowedRoles={["ORG_ADMIN", "HR_ADMIN"]}>
-      <div className="flex flex-col h-full space-y-8 max-w-7xl mx-auto pb-12">
+      <div className="flex flex-col space-y-6 max-w-7xl mx-auto pb-12">
         
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground">Organization Management</h1>
+            <h1 className="page-title">Organization Management</h1>
             <p className="text-muted-foreground mt-1 text-sm">Configure departments, teams, and standardized job designations.</p>
           </div>
           <Button className="shadow-sm">

@@ -217,7 +217,7 @@ export function HRDashboard() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-bold text-foreground truncate">{emp.first_name} {emp.last_name}</p>
-                      <p className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground truncate mt-0.5">{emp.employment_type} • {emp.employee_code}</p>
+                      <p className="text-xs font-medium tracking-wide text-muted-foreground truncate mt-0.5">{emp.employment_type} • {emp.employee_code}</p>
                     </div>
                     <Button variant="secondary" size="sm" onClick={() => router.push(`/dashboard/hr/employees/${emp.id}`)}>
                       View

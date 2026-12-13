@@ -45,7 +45,7 @@ export default function LeaveReportsPage() {
     return (
       <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">Organization Leave Report</h1>
+          <h1 className="page-title">Organization Leave Report</h1>
         </div>
         <EmptyState 
           title="No reports available"
@@ -65,18 +65,18 @@ export default function LeaveReportsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Organization Leave Report</h1>
+        <h1 className="page-title">Organization Leave Report</h1>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-blue-100 text-blue-600 rounded-full">
+            <div className="p-3 bg-muted text-primary rounded-full">
               <Users className="w-6 h-6" />
             </div>
             <div>
               <p className="text-sm font-medium text-muted-foreground">Total Requests</p>
-              <h3 className="text-2xl font-bold">{totalRequests}</h3>
+              <h3 className="text-2xl font-semibold">{totalRequests}</h3>
             </div>
           </div>
         </div>
@@ -88,7 +88,7 @@ export default function LeaveReportsPage() {
             </div>
             <div>
               <p className="text-sm font-medium text-muted-foreground">Approved</p>
-              <h3 className="text-2xl font-bold">{totalApproved}</h3>
+              <h3 className="text-2xl font-semibold">{totalApproved}</h3>
             </div>
           </div>
         </div>
@@ -100,7 +100,7 @@ export default function LeaveReportsPage() {
             </div>
             <div>
               <p className="text-sm font-medium text-muted-foreground">Pending</p>
-              <h3 className="text-2xl font-bold">{totalPending}</h3>
+              <h3 className="text-2xl font-semibold">{totalPending}</h3>
             </div>
           </div>
         </div>
@@ -112,7 +112,7 @@ export default function LeaveReportsPage() {
             </div>
             <div>
               <p className="text-sm font-medium text-muted-foreground">Rejected</p>
-              <h3 className="text-2xl font-bold">{totalRejected}</h3>
+              <h3 className="text-2xl font-semibold">{totalRejected}</h3>
             </div>
           </div>
         </div>

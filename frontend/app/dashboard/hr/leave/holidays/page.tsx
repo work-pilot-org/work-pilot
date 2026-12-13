@@ -45,7 +45,7 @@ export default function HolidaysPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Holidays</h1>
+        <h1 className="page-title">Holidays</h1>
       </div>
 
       {holidays.length === 0 ? (

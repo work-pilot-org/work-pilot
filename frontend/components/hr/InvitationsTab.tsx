@@ -128,26 +128,26 @@ export function InvitationsTab({ refreshTrigger = 0 }: { refreshTrigger?: number
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card>
           <CardContent className="p-6">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-4">Total Sent</p>
-            <h3 className="text-3xl font-bold text-foreground tracking-tight">{invitations.length}</h3>
+            <p className="metric-label mb-4">Total Sent</p>
+            <h3 className="text-3xl font-semibold text-foreground tracking-tight">{invitations.length}</h3>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-4">Pending</p>
-            <h3 className="text-3xl font-bold text-warning tracking-tight">{invitations.filter(i => i.status === 'PENDING').length}</h3>
+            <p className="metric-label mb-4">Pending</p>
+            <h3 className="text-3xl font-semibold text-warning tracking-tight">{invitations.filter(i => i.status === 'PENDING').length}</h3>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-4">Accepted</p>
-            <h3 className="text-3xl font-bold text-success tracking-tight">{invitations.filter(i => i.status === 'ACCEPTED').length}</h3>
+            <p className="metric-label mb-4">Accepted</p>
+            <h3 className="text-3xl font-semibold text-success tracking-tight">{invitations.filter(i => i.status === 'ACCEPTED').length}</h3>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-4">Expired/Revoked</p>
-            <h3 className="text-3xl font-bold text-foreground tracking-tight">{invitations.filter(i => i.status === 'EXPIRED' || i.status === 'REVOKED').length}</h3>
+            <p className="metric-label mb-4">Expired/Revoked</p>
+            <h3 className="text-3xl font-semibold text-foreground tracking-tight">{invitations.filter(i => i.status === 'EXPIRED' || i.status === 'REVOKED').length}</h3>
           </CardContent>
         </Card>
       </div>

@@ -68,11 +68,11 @@ export default function WorkflowsPage() {
   const completedExecutions = executions.filter(e => e.status === "completed" || e.status === "rejected" || e.status === "cancelled");
 
   return (
-    <div className="flex flex-col h-full space-y-8 max-w-7xl mx-auto pb-12">
+    <div className="flex flex-col space-y-6 max-w-7xl mx-auto pb-12">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">Workflows & Approvals</h1>
+          <h1 className="page-title">Workflows & Approvals</h1>
           <p className="text-muted-foreground mt-1 text-sm">Review pending requests and monitor automated processes.</p>
         </div>
         <div className="flex items-center gap-3">
@@ -108,7 +108,7 @@ export default function WorkflowsPage() {
               >
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex-1">
-                    <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-semibold text-muted-foreground tracking-wide block mb-1">
                       {workflows.find(w => w.id === exec.workflow_id)?.name || "Unknown Workflow"}
                     </span>
                     <h3 className="text-sm font-semibold text-foreground line-clamp-2">
@@ -204,7 +204,7 @@ export default function WorkflowsPage() {
               <div key={wf.id} className="p-3 rounded-lg border border-border bg-surface-hover/50 flex items-center justify-between">
                 <div>
                   <h4 className="text-sm font-medium text-foreground">{wf.name}</h4>
-                  <span className="text-[10px] text-muted-foreground uppercase tracking-wider block mt-0.5">
+                  <span className="text-xs text-muted-foreground tracking-wide block mt-0.5">
                     {wf.is_active ? 'Active' : 'Inactive'}
                   </span>
                 </div>

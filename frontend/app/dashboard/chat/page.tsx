@@ -118,7 +118,7 @@ export default function AIWorkspacePage() {
         </div>
         
         <div className="flex-1 overflow-y-auto p-3 space-y-1">
-          <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-2 px-3 mt-4">Recent Conversations</div>
+          <div className="metric-label mb-2 px-3 mt-4">Recent Conversations</div>
           {conversations.map(conv => (
             <button
               key={conv.id}
@@ -134,7 +134,7 @@ export default function AIWorkspacePage() {
                 <div className={`truncate font-medium text-[13px] ${activeId === conv.id ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"}`}>
                   {conv.title}
                 </div>
-                <div className="text-[11px] text-muted-foreground/70 mt-0.5">{conv.date}</div>
+                <div className="text-xs text-muted-foreground/70 mt-0.5">{conv.date}</div>
               </div>
             </button>
           ))}
@@ -151,8 +151,8 @@ export default function AIWorkspacePage() {
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="font-semibold text-foreground text-[14px]">WorkPilot AI</h2>
-              <p className="text-[12px] text-muted-foreground">Your intelligent workplace assistant</p>
+              <h2 className="font-semibold text-foreground text-sm">WorkPilot AI</h2>
+              <p className="text-xs text-muted-foreground">Your intelligent workplace assistant</p>
             </div>
           </div>
           <div className="flex gap-2">
@@ -171,7 +171,7 @@ export default function AIWorkspacePage() {
                 <Sparkles className="w-8 h-8" />
               </div>
               <div className="space-y-2">
-                <h3 className="text-xl font-bold tracking-tight text-foreground">How can I help you today?</h3>
+                <h3 className="text-xl font-semibold tracking-tight text-foreground">How can I help you today?</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Ask me about your organization's data, request time off, or query IT issues. I have context on your current projects.
                 </p>
@@ -209,7 +209,7 @@ export default function AIWorkspacePage() {
                 </div>
                 
                 <div className="flex flex-col gap-1.5 min-w-0 flex-1">
-                  <div className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest px-0.5">
+                  <div className="metric-label px-0.5">
                     WorkPilot AI
                   </div>
                   <div className="text-sm leading-relaxed text-foreground whitespace-pre-wrap">
@@ -226,7 +226,7 @@ export default function AIWorkspacePage() {
                 <Sparkles className="w-4 h-4" />
               </div>
               <div className="flex flex-col gap-1.5 min-w-0 flex-1">
-                <div className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest px-0.5">WorkPilot AI</div>
+                <div className="metric-label px-0.5">WorkPilot AI</div>
                 <div className="flex gap-1.5 items-center h-6 px-1">
                   <div className="w-1.5 h-1.5 bg-primary/40 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
                   <div className="w-1.5 h-1.5 bg-primary/40 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
@@ -267,7 +267,7 @@ export default function AIWorkspacePage() {
             </div>
           </div>
           <div className="text-center mt-4">
-            <span className="text-[11px] font-medium text-muted-foreground/70">
+            <span className="text-xs font-medium text-muted-foreground/70">
               WorkPilot AI is an automated assistant. Verify important organizational actions.
             </span>
           </div>

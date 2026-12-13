@@ -146,7 +146,7 @@ export function ITDashboard() {
             <CardTitle className="text-xs font-medium text-muted-foreground">
               Recent Asset Assignments
             </CardTitle>
-            <Button variant="outline" size="sm" className="h-8 text-[11px] px-3 shadow-none border-transparent hover:bg-surface-hover/80" onClick={() => router.push('/dashboard/it/assets')}>
+            <Button variant="outline" size="sm" className="h-8 text-xs px-3 shadow-none border-transparent hover:bg-surface-hover/80" onClick={() => router.push('/dashboard/it/assets')}>
               View All
             </Button>
           </CardHeader>
@@ -158,7 +158,7 @@ export function ITDashboard() {
                 </div>
               ) : (
                 <table className="w-full text-sm text-left">
-                  <thead className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest bg-surface-hover/30 sticky top-0">
+                  <thead className="text-xs font-semibold text-muted-foreground tracking-wide bg-surface-hover/30 sticky top-0">
                     <tr>
                       <th className="px-5 py-3 border-b border-border/40">Asset</th>
                       <th className="px-5 py-3 border-b border-border/40">Employee</th>
@@ -171,7 +171,7 @@ export function ITDashboard() {
                         <td className="px-5 py-4 font-medium text-foreground">{asset.asset_name}</td>
                         <td className="px-5 py-4 text-muted-foreground">{asset.employee_name || 'N/A'}</td>
                         <td className="px-5 py-4">
-                          <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase ${
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-bold tracking-wider uppercase ${
                             asset.status === 'ACTIVE' ? 'bg-success/10 text-success' : 'bg-muted text-muted-foreground'
                           }`}>
                             {asset.status}
@@ -203,7 +203,7 @@ export function ITDashboard() {
                 </div>
                 <div className="flex-1">
                   <div className="text-sm font-semibold text-foreground">Ticket Queue</div>
-                  <div className="text-[11px] text-muted-foreground mt-0.5">Manage support requests</div>
+                  <div className="text-xs text-muted-foreground mt-0.5">Manage support requests</div>
                 </div>
                 <ArrowRight className="w-4 h-4 text-muted-foreground/30 group-hover:text-foreground transition-colors ml-2" />
               </button>
@@ -214,7 +214,7 @@ export function ITDashboard() {
                 </div>
                 <div className="flex-1">
                   <div className="text-sm font-semibold text-foreground">Hardware Assets</div>
-                  <div className="text-[11px] text-muted-foreground mt-0.5">Track devices & inventory</div>
+                  <div className="text-xs text-muted-foreground mt-0.5">Track devices & inventory</div>
                 </div>
                 <ArrowRight className="w-4 h-4 text-muted-foreground/30 group-hover:text-foreground transition-colors ml-2" />
               </button>

@@ -13,7 +13,7 @@ export function MetricCard({ title, value, subtitle, icon }: MetricCardProps) {
     <Card>
       <CardContent className="p-6 flex flex-col justify-center h-full">
         <div className="flex justify-between items-start">
-          <div className="text-muted-foreground text-[11px] font-bold uppercase tracking-widest">{title}</div>
+          <div className="text-muted-foreground text-xs font-bold tracking-wide">{title}</div>
           {icon && <div className="text-muted-foreground/70">{icon}</div>}
         </div>
         <div className="mt-2 text-3xl font-bold tracking-tight text-foreground">{value}</div>

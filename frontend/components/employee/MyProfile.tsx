@@ -54,7 +54,7 @@ export function MyProfile() {
     <div className="space-y-6 max-w-4xl mx-auto">
       <div className="flex justify-between items-end">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-foreground">My Profile</h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">My Profile</h2>
           <p className="text-muted-foreground mt-1">Manage your personal and professional information.</p>
         </div>
         <Button onClick={() => setIsEditModalOpen(true)} className="flex items-center gap-2">
@@ -69,7 +69,7 @@ export function MyProfile() {
             {profile.first_name[0]}{profile.last_name[0]}
           </div>
           <div>
-            <h3 className="text-2xl font-bold text-foreground">
+            <h3 className="text-2xl font-semibold text-foreground">
               {profile.first_name} {profile.last_name}
             </h3>
             <div className="flex items-center gap-2 mt-2 text-muted-foreground">
@@ -81,7 +81,7 @@ export function MyProfile() {
 
         <div className="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="space-y-6">
-            <h4 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-4 border-b border-border pb-2">
+            <h4 className="text-sm font-semibold text-foreground tracking-wide mb-4 border-b border-border pb-2">
               Contact Information
             </h4>
             
@@ -111,7 +111,7 @@ export function MyProfile() {
           </div>
 
           <div className="space-y-6">
-            <h4 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-4 border-b border-border pb-2">
+            <h4 className="text-sm font-semibold text-foreground tracking-wide mb-4 border-b border-border pb-2">
               Employment Details
             </h4>
             

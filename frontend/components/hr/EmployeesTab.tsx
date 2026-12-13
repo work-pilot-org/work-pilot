@@ -259,7 +259,7 @@ export function EmployeesTab({ refreshTrigger = 0 }: { refreshTrigger?: number }
                   {selectedEmployee.first_name[0]}{selectedEmployee.last_name[0]}
                </div>
                <div>
-                 <h3 className="text-xl font-bold text-foreground">{selectedEmployee.first_name} {selectedEmployee.last_name}</h3>
+                 <h3 className="text-xl font-semibold text-foreground">{selectedEmployee.first_name} {selectedEmployee.last_name}</h3>
                  <p className="text-sm text-muted-foreground mt-1">{selectedEmployee.employee_code}</p>
                  <div className="mt-3 flex justify-center gap-2">
                    <Badge variant={selectedEmployee.employment_status === "ACTIVE" ? "success" : "secondary" as any}>

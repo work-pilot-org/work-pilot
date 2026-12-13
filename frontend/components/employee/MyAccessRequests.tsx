@@ -65,7 +65,7 @@ export function MyAccessRequests() {
     <div className="space-y-6 max-w-5xl mx-auto">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-foreground">Access Requests</h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">Access Requests</h2>
           <p className="text-muted-foreground mt-1">Request and manage access to IT resources.</p>
         </div>
         <Button onClick={() => setIsCreating(true)} disabled={isCreating}>
@@ -138,7 +138,7 @@ export function MyAccessRequests() {
       {!isCreating && requests.length > 0 && (
         <div className="bg-surface border border-border rounded-xl overflow-hidden">
           <table className="w-full text-left text-sm whitespace-nowrap">
-            <thead className="bg-surface-hover border-b border-border text-xs uppercase tracking-wider text-muted-foreground">
+            <thead className="bg-surface-hover border-b border-border text-xs tracking-wide text-muted-foreground">
               <tr>
                 <th className="px-6 py-4 font-medium">Type</th>
                 <th className="px-6 py-4 font-medium">Target Resource</th>

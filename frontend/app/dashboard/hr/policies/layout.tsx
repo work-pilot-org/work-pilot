@@ -28,7 +28,7 @@ export default function PoliciesLayout({
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Company Policies</h1>
+        <h1 className="page-title">Company Policies</h1>
       </div>
       
       <div className="border-b border-border">

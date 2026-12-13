@@ -36,7 +36,7 @@ export function ChatMessages({ messages, isTyping }: ChatMessagesProps) {
               <Sparkles className="w-3.5 h-3.5" />
             </div>
             <div className="flex flex-col gap-1.5 min-w-0 flex-1">
-              <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest px-0.5">
+              <div className="metric-label px-0.5">
                 WorkPilot AI
               </div>
               <div className="text-sm leading-relaxed text-foreground whitespace-pre-wrap">
@@ -53,7 +53,7 @@ export function ChatMessages({ messages, isTyping }: ChatMessagesProps) {
             <Sparkles className="w-3.5 h-3.5" />
           </div>
           <div className="flex flex-col gap-1.5 min-w-0 flex-1">
-            <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest px-0.5">
+            <div className="metric-label px-0.5">
               WorkPilot AI
             </div>
             <div className="flex gap-1.5 items-center h-5 px-1">

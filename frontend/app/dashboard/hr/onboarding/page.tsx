@@ -96,8 +96,8 @@ export default function OnboardingPage() {
   return (
     <div className="p-8 max-w-5xl mx-auto space-y-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900">Onboarding</h1>
-        <p className="text-sm text-gray-500 mt-1">Manage onboarding checklists for employees.</p>
+        <h1 className="page-title">Onboarding</h1>
+        <p className="text-sm text-muted-foreground mt-1">Manage onboarding checklists for employees.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -109,11 +109,11 @@ export default function OnboardingPage() {
                 key={emp.id}
                 onClick={() => setSelectedEmployee(emp.id)}
                 className={`w-full text-left px-4 py-3 rounded-lg border transition-colors ${
-                  selectedEmployee === emp.id ? 'bg-primary/5 border-primary text-primary font-medium' : 'hover:bg-gray-50 border-gray-200'
+                  selectedEmployee === emp.id ? 'bg-primary/5 border-primary text-primary font-medium' : 'hover:bg-surface-hover border-border'
                 }`}
               >
                 {emp.first_name} {emp.last_name}
-                <div className="text-xs text-gray-500 font-normal">{emp.employee_code}</div>
+                <div className="text-xs text-muted-foreground font-normal">{emp.employee_code}</div>
               </button>
             ))}
           </div>
@@ -121,7 +121,7 @@ export default function OnboardingPage() {
 
         <div className="md:col-span-2 space-y-6">
           {!selectedEmployee ? (
-            <div className="flex flex-col items-center justify-center h-64 text-gray-400 bg-gray-50 rounded-xl border border-dashed">
+            <div className="flex flex-col items-center justify-center h-64 text-muted-foreground bg-background rounded-xl border border-dashed">
               <p>Select an employee to view their onboarding checklist</p>
             </div>
           ) : (
@@ -130,18 +130,18 @@ export default function OnboardingPage() {
               
               <div className="space-y-3">
                 {tasks.length === 0 ? (
-                  <p className="text-sm text-gray-500 italic">No tasks created yet.</p>
+                  <p className="text-sm text-muted-foreground italic">No tasks created yet.</p>
                 ) : (
                   tasks.map(task => (
-                    <div key={task.id} className="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50 group transition-colors">
+                    <div key={task.id} className="flex items-center justify-between p-3 border rounded-lg hover:bg-surface-hover group transition-colors">
                       <label className="flex items-center gap-3 cursor-pointer flex-1">
                         <input
                           type="checkbox"
                           checked={task.is_completed}
                           onChange={() => handleToggleTask(task)}
-                          className="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary"
+                          className="w-5 h-5 rounded border-border-strong text-primary focus:ring-primary"
                         />
-                        <span className={`${task.is_completed ? 'line-through text-gray-400' : 'text-gray-700'}`}>
+                        <span className={`${task.is_completed ? 'line-through text-muted-foreground' : 'text-foreground'}`}>
                           {task.task_name}
                         </span>
                       </label>

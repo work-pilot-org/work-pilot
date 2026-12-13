@@ -77,7 +77,7 @@ export function NotificationCenter() {
                     <div className="flex justify-between items-start gap-2">
                       <div className="flex-1">
                         <p className="text-sm font-medium text-foreground leading-tight">{notification.subject}</p>
-                        <p className="text-[11px] text-muted-foreground mt-1.5">{new Date(notification.created_at).toLocaleString()}</p>
+                        <p className="text-xs text-muted-foreground mt-1.5">{new Date(notification.created_at).toLocaleString()}</p>
                       </div>
                       {notification.status !== 'READ' && notification.status !== 'DELIVERED' && (
                         <button 

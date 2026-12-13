@@ -47,8 +47,8 @@ export default function TicketDetailPage() {
       <div className="bg-surface border border-border rounded-xl shadow-sm overflow-hidden">
         <div className="p-6 border-b border-border flex items-center justify-between bg-surface-hover/30">
           <div>
-            <h2 className="text-xl font-bold text-foreground">{ticket.title}</h2>
-            <p className="text-sm font-mono text-muted-foreground mt-1">{ticket.ticket_number}</p>
+            <h2 className="text-xl font-semibold text-foreground">{ticket.title}</h2>
+            <p className="text-sm tabular-nums text-muted-foreground mt-1">{ticket.ticket_number}</p>
           </div>
           <div className="flex gap-2">
             <Badge variant={ticket.priority === 'CRITICAL' || ticket.priority === 'HIGH' ? 'destructive' : ticket.priority === 'MEDIUM' ? 'warning' : 'secondary'}>
@@ -62,7 +62,7 @@ export default function TicketDetailPage() {
 
         <div className="p-6 space-y-6">
           <div>
-            <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-2">Description</h3>
+            <h3 className="text-sm font-semibold text-foreground tracking-wide mb-2">Description</h3>
             <div className="bg-background border border-border rounded-lg p-4 text-sm text-foreground whitespace-pre-wrap">
               {ticket.description}
             </div>
@@ -70,16 +70,16 @@ export default function TicketDetailPage() {
 
           <div className="grid grid-cols-2 gap-6">
             <div>
-              <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-2">Category</h3>
+              <h3 className="text-sm font-semibold text-foreground tracking-wide mb-2">Category</h3>
               <p className="text-sm text-muted-foreground">{ticket.category}</p>
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-2">Created</h3>
+              <h3 className="text-sm font-semibold text-foreground tracking-wide mb-2">Created</h3>
               <p className="text-sm text-muted-foreground">{new Date(ticket.created_at).toLocaleString()}</p>
             </div>
             {ticket.resolution && (
               <div className="col-span-2 mt-4">
-                <h3 className="text-sm font-semibold text-success uppercase tracking-wider mb-2">Resolution</h3>
+                <h3 className="text-sm font-semibold text-success tracking-wide mb-2">Resolution</h3>
                 <div className="bg-success/10 border border-success/20 rounded-lg p-4 text-sm text-foreground whitespace-pre-wrap">
                   {ticket.resolution}
                 </div>

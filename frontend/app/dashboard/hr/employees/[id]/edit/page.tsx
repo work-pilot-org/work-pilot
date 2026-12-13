@@ -91,8 +91,8 @@ export default function EditEmployeePage() {
           <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mb-4">
             <Users className="w-8 h-8 text-red-500" />
           </div>
-          <h2 className="text-xl font-semibold text-gray-900 mb-2">Access Denied</h2>
-          <p className="text-gray-500 max-w-md">
+          <h2 className="text-xl font-semibold text-foreground mb-2">Access Denied</h2>
+          <p className="text-muted-foreground max-w-md">
             You do not have permission to edit employees.
           </p>
         </div>
@@ -107,7 +107,7 @@ export default function EditEmployeePage() {
             >
               &larr; Back to Employee
             </button>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">Edit Employee</h1>
+            <h1 className="page-title">Edit Employee</h1>
             <p className="text-muted-foreground mt-1">Update information for {formData.first_name} {formData.last_name}.</p>
           </div>
         </div>
